@@ -29,20 +29,13 @@ export default function App() {
 		console.log(event);
 	}
 
-	function scrollToBottom() {
+	function playNext() {
 		webViewRef.current?.injectJavaScript(`
-			console.log("Scrolling to bottom");
-			window.scrollTo(0, document.body.scrollHeight);
+			console.log("Playing next song");
+			// TODO
 			true;
 		`);
 	}
-
-	setTimeout(() => {
-		webViewRef.current?.injectJavaScript(`
-		  document.body.style.backgroundColor = "yellow";
-		  true;
-		`);
-	}, 3000);
 
 	return (
 		<View style={styles.container}>
@@ -57,9 +50,9 @@ export default function App() {
 			/>
 
 			<Button
-				title="Scroll to bottom"
-				accessibilityLabel="Scroll to bottom of the YouTube Music page"
-				onPress={scrollToBottom}
+				title="Next"
+				accessibilityLabel="Play next song on the YouTube Music page"
+				onPress={playNext}
 			/>
 
 			<StatusBar style="auto" />
