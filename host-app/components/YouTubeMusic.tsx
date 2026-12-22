@@ -13,12 +13,18 @@ import { script as initializeScript } from "../web-view/scripts/generated/initia
 export default function YouTubeMusic() {
 	const webViewRef = useRef<WebView<unknown>>(null);
 
+	function togglePlay() {
+		postMessage({ type: InputMessageType.TogglePlay });
+	}
+
 	function playNext() {
 		postMessage({ type: InputMessageType.PlayNext });
 	}
 
 	function handleConsoleMessage(logData: LogData) {
-		console.debug(`WebView Console [${logData.level}]: ${logData.message}`);
+		console.debug(
+			`WebView Console [${logData.level}]: ${typeof logData.message === "string" ? logData.message : JSON.stringify(logData.message)}`,
+		);
 	}
 
 	function postMessage(message: InputMessage) {
@@ -51,9 +57,9 @@ export default function YouTubeMusic() {
 			/>
 
 			<Button
-				title="Next"
-				accessibilityLabel="Play next song on the YouTube Music page"
-				onPress={playNext}
+				title="Toggle Play"
+				accessibilityLabel="Toggle play/pause on the YouTube Music page"
+				onPress={togglePlay}
 			/>
 		</>
 	);

@@ -14,7 +14,7 @@ function setupLogging() {
 		debug: (log) => consoleLog("debug", log),
 		info: (log) => consoleLog("info", log),
 		warn: (log) => consoleLog("warn", log),
-		error: (log) => consoleLog("error", log),
+		error: (log, error) => consoleLog("error", { log, error }),
 	};
 }
 
@@ -24,6 +24,25 @@ function setupCommunication() {
 			const message = JSON.parse(event.data);
 
 			switch (message.type) {
+				case "toggle-play": {
+					const button = document.getElementById("play-pause-button");
+					if (
+						button?.checkVisibility({
+							opacityProperty: true,
+							visibilityProperty: true,
+							contentVisibilityAuto: true,
+						})
+					) {
+						button.click();
+						console.debug(`Clicked Toggle Play Button`);
+					} else {
+						throw new Error("Play/Pause button not visible");
+					}
+
+					console.log("Toggled Play");
+
+					break;
+				}
 				case "play-next":
 					// Handle play next event
 					console.log("Play Next");
@@ -32,7 +51,7 @@ function setupCommunication() {
 					console.warn(`Unknown message type: '${message.type}'`);
 			}
 		} catch (error) {
-			console.error("Error handling message:", error);
+			console.error("Error handling message", error.message);
 		}
 	});
 }

@@ -4,6 +4,7 @@ export enum OutputMessageType {
 }
 
 export enum InputMessageType {
+	TogglePlay = "toggle-play",
 	PlayNext = "play-next",
 	// TODO
 }
