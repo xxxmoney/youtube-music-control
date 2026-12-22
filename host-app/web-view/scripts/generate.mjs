@@ -8,7 +8,7 @@ import {
 import { basename, join, resolve } from "node:path";
 
 const basePath = resolve(import.meta.dirname);
-const scriptsPath = join(basePath, "./scripts");
+const scriptsPath = join(basePath, "./src");
 const generatedPath = join(basePath, "./generated");
 
 if (!existsSync(generatedPath)) {
@@ -29,5 +29,5 @@ for (const file of files) {
 }
 
 function formatContent(content) {
-	return `export const script = \`${content} true;\``;
+	return `export const script = \`${content.replaceAll("`", "\\`").replaceAll("$", "\\$")} true;\``;
 }
