@@ -21,7 +21,7 @@
 		"web": "npm-run-all --race --parallel watch-web-view-scripts web-no-watch",
 		"web-no-watch": "expo start --web",
 		"lint": "biome check --write",
-		"watch-web-view-scripts": "node --watch-path=web-view-scripts/scripts web-view-scripts/generate.mjs"
+		"watch-web-view-scripts": "node --watch-path=web-view/scripts/src web-view/scripts/generate.mjs"
 	},
 	"private": true
 }

@@ -2,17 +2,17 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
-import { script as loggingScript } from "./web-view-scripts/generated/logging";
+import { script as initializeScript } from "./web-view/web-view-scripts/generated/initialize";
 
 export default function App() {
 	const webViewRef = useRef<WebView<unknown>>(null); // TODO
 
 	function handleMessage(event: WebViewMessageEvent) {
-		console.log(event);
+		console.debug(`WebView Event: ${event}`);
 	}
 
 	function playNext() {
-		// TODO
+		// TODO: test post message
 	}
 
 	return (
@@ -23,7 +23,7 @@ export default function App() {
 				ref={webViewRef}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
-				injectedJavaScript={loggingScript}
+				injectedJavaScript={initializeScript}
 				onMessage={handleMessage}
 			/>
 
