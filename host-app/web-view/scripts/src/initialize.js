@@ -10,11 +10,11 @@ function setupLogging() {
 
 	// biome-ignore lint/suspicious/noGlobalAssign: Redirect logging
 	console = {
-		log: (log) => consoleLog("log", log?.toString()),
-		debug: (log) => consoleLog("debug", log?.toString()),
-		info: (log) => consoleLog("info", log?.toString()),
-		warn: (log) => consoleLog("warn", log?.toString()),
-		error: (log) => consoleLog("error", log?.toString()),
+		log: (log) => consoleLog("log", log),
+		debug: (log) => consoleLog("debug", log),
+		info: (log) => consoleLog("info", log),
+		warn: (log) => consoleLog("warn", log),
+		error: (log) => consoleLog("error", log),
 	};
 }
 

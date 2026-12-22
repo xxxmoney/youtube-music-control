@@ -1,4 +1,4 @@
 export interface LogData {
 	level: string;
-	message?: string;
+	message?: string | object;
 }
