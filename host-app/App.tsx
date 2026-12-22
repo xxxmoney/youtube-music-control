@@ -1,34 +1,32 @@
-import { StatusBar } from 'expo-status-bar';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>YouTube Music Control</Text>
+	return (
+		<View style={styles.container}>
+			<Text style={styles.title}>YouTube Music Control</Text>
 
-      <ScrollView>
-        {/* TODO: put web view here */}
-      </ScrollView>
+			<ScrollView>{/* TODO: put web view here */}</ScrollView>
 
-      <StatusBar style="auto" />
-    </View>
-  );
+			<StatusBar style="auto" />
+		</View>
+	);
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingInline: 20,
-    paddingBlock: 50,
-    gap: 20,
-  },
+	container: {
+		flex: 1,
+		backgroundColor: "#fff",
+		alignItems: "center",
+		justifyContent: "center",
+		paddingInline: 20,
+		paddingBlock: 50,
+		gap: 20,
+	},
 
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-  },
+	title: {
+		fontSize: 24,
+		fontWeight: "bold",
+		marginBottom: 20,
+	},
 });
