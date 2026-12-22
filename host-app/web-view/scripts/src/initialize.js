@@ -37,5 +37,8 @@ function setupCommunication() {
 	});
 }
 
-setupLogging();
-setupCommunication();
+if (!window.webViewScriptInitialized) {
+	setupLogging();
+	setupCommunication();
+}
+window.webViewScriptInitialized = true;
