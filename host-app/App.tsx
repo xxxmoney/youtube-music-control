@@ -1,16 +1,18 @@
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useRef } from "react";
+import { Button, StyleSheet, Text, View } from "react-native";
 import WebView from "react-native-webview";
 
 export default function App() {
-	const webViewRef = useRef<WebView | null>(null);
+	const webViewRef = useRef<WebView<unknown>>(null);
 
-	function scrollToBottom() {}
+	function scrollToBottom() {
+		webViewRef.current?.reload();
 
-	useEffect(() => {
-		console.log(webViewRef.current);
-	}, []);
+		// webViewRef.current?.injectJavaScript(
+		// 	"window.scrollTo(0, document.body.scrollHeight); true;",
+		// );
+	}
 
 	return (
 		<View style={styles.container}>
@@ -20,6 +22,12 @@ export default function App() {
 				ref={webViewRef}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
+			/>
+
+			<Button
+				title="Scroll to bottom"
+				accessibilityLabel="Scroll to bottom of the YouTube Music page"
+				onPress={scrollToBottom}
 			/>
 
 			<StatusBar style="auto" />
