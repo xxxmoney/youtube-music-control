@@ -33,6 +33,7 @@ function setupCommunication() {
 	});
 }
 
+// TODO: separate later
 document.addEventListener("play-next", () => {
 	// Handle play next event
 	console.log("Play Next");
