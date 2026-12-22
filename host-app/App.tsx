@@ -2,11 +2,10 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
+import { script as loggingScript } from "./web-view-scripts/generated/logging";
 
 export default function App() {
-	const webViewRef = useRef<WebView<unknown>>(null);
-
-	const loggingScript = ""; // TODO
+	const webViewRef = useRef<WebView<unknown>>(null); // TODO
 
 	function handleMessage(event: WebViewMessageEvent) {
 		console.log(event);
