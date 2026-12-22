@@ -1,14 +1,16 @@
 import { StatusBar } from "expo-status-bar";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import WebView from "react-native-webview";
 
 export default function App() {
 	return (
 		<View style={styles.container}>
 			<Text style={styles.title}>YouTube Music Control</Text>
 
-			<ScrollView style={styles.playback}>
-				{/* TODO: put web view here */}
-			</ScrollView>
+			<WebView
+				style={styles.playback}
+				source={{ uri: "https://music.youtube.com" }}
+			/>
 
 			<StatusBar style="auto" />
 		</View>
@@ -17,7 +19,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
 	container: {
-		flex: 1,
+		flexGrow: 1,
+
 		backgroundColor: "#fff",
 		alignItems: "center",
 		justifyContent: "center",
@@ -27,12 +30,12 @@ const styles = StyleSheet.create({
 	},
 
 	playback: {
-		flex: 1,
+		flexGrow: 1,
+		minWidth: "100%",
 	},
 
 	title: {
 		fontSize: 24,
 		fontWeight: "bold",
-		marginBottom: 20,
 	},
 });
