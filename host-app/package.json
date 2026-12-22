@@ -15,11 +15,12 @@
 		"typescript": "~6.0.3"
 	},
 	"scripts": {
+		"prestart": "npm run generate-web-view-scripts",
 		"start": "expo start",
 		"android": "expo start --android",
 		"web": "expo start --web",
 		"lint": "biome check --write",
-		"generate-web-view-scripts": "node web-view-scripts/generate.mjs"
+		"generate-web-view-scripts": "node --watch-path=web-view-scripts/scripts web-view-scripts/generate.mjs"
 	},
 	"private": true
 }

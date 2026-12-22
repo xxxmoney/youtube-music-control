@@ -1,5 +1,4 @@
-export const script = `
-function consoleLog(level, log) {
+export const script = `function consoleLog(level, log) {
 	window.ReactNativeWebView.postMessage(
 		JSON.stringify({
 			type: "console",

@@ -1,4 +1,3 @@
-
 function consoleLog(level, log) {
 	window.ReactNativeWebView.postMessage(
 		JSON.stringify({

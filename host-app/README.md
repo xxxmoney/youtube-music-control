@@ -15,11 +15,17 @@
 - Uses WebView for embedding YouTube Music in the app
   - [react-native-webview](https://docs.expo.dev/versions/latest/sdk/webview/)
 
-## Communication App <-> WebView
-- Uses [postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) for communication between the app the WebView
+## App <-> WebView
+- [postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) is used to communicate from WebView
   - In WebApp script calls `window.ReactNativeWebView.postMessage(message)`
   - In App listens to `onMessage` event of WebView
   - [Inspiration](https://stackoverflow.com/questions/53560744/javascript-console-log-in-a-react-native-webview)
+- `onMessage` handler on WebView is used to receive messages from WebView - fired by `postMessage
+- Script injection to WebView
+  - To make it easier to write, scripts are written in `web-view-scripts/scripts/*.js`
+  - So they can be used, `web-view-scripts/generate.mjs` generates `web-view-scripts/generated/*.ts`
+  - Generated .ts file export scripts as strings - they can be used in `injectJavaScript` method
+  - `web-view-scripts/scripts/*.js` is being watched so any change is applied to the `web-view-scripts/generated/*.ts` files
 
 ## Dependencies
 - For Expo Go development (ie to work in the mobile view)
