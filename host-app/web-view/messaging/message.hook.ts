@@ -11,12 +11,15 @@ import {
 
 export interface MessageHandlerOptions {
 	webViewRef: RefObject<WebView<unknown> | null>;
-	handleConsoleMessage: (logData: LogData) => void;
+
+	handlers: {
+		handleConsoleMessage: (logData: LogData) => void;
+	};
 }
 
 export function useMessageHandler({
 	webViewRef,
-	handleConsoleMessage,
+	handlers,
 }: MessageHandlerOptions) {
 	function playNext() {
 		postMessage({ type: InputMessageType.PlayNext });
@@ -35,7 +38,7 @@ export function useMessageHandler({
 		switch (message.type) {
 			case OutputMessageType.Console:
 				// TODO: add zod validation
-				handleConsoleMessage(message.data as LogData);
+				handlers.handleConsoleMessage(message.data as LogData);
 				break;
 			default:
 				console.warn(`Unknown message type: '${message.type}'`);
@@ -43,5 +46,10 @@ export function useMessageHandler({
 		}
 	}
 
-	return { handleMessage, playNext };
+	return {
+		handleMessage,
+		actions: {
+			playNext,
+		},
+	};
 }

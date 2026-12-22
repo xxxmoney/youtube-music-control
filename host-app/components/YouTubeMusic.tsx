@@ -7,9 +7,12 @@ import { script as initializeScript } from "../web-view/scripts/generated/initia
 
 export default function YouTubeMusic() {
 	const webViewRef = useRef<WebView<unknown>>(null);
-	const { handleMessage, playNext } = useMessageHandler({
+	const {
+		handleMessage,
+		actions: { playNext },
+	} = useMessageHandler({
 		webViewRef,
-		handleConsoleMessage,
+		handlers: { handleConsoleMessage },
 	});
 
 	function handleConsoleMessage(logData: LogData) {
