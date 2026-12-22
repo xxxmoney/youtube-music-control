@@ -1,18 +1,23 @@
 
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { join, basename, resolve } from "node:path";
 
 const basePath = resolve(import.meta.dirname);
-
 const scriptsPath = join(basePath, "./scripts");
+const generatedPath = join(basePath, "./generated");
+
+if (!existsSync(generatedPath)) {
+    mkdirSync(generatedPath);
+}
+
 const files = readdirSync(scriptsPath)
     .filter(file => file.endsWith(".js"));
 
 for (const file of files) {
     const fileName = basename(file, ".js");
 
-    const inputPath = join(basePath, `./scripts/${fileName}.js`);
-    const outputPath = join(basePath, `./generated/${fileName}.ts`);
+    const inputPath = join(scriptsPath, `${fileName}.js`);
+    const outputPath = join(generatedPath, `${fileName}.ts`);
 
     const content = readFileSync(inputPath).toString("utf-8");
     const formattedContent = formatContent(content);
@@ -21,6 +26,7 @@ for (const file of files) {
 
 function formatContent(content: string) {
     const formatted = content
+        .replaceAll("\r", "")
         .replaceAll("\n", "")
         .replaceAll("\t", "");
 
