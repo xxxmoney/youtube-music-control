@@ -21,10 +21,6 @@ export function useMessageHandler({
 	webViewRef,
 	handlers,
 }: MessageHandlerOptions) {
-	function playNext() {
-		postMessage({ type: InputMessageType.PlayNext });
-	}
-
 	function postMessage(message: InputMessage) {
 		const messageString = JSON.stringify(message);
 		webViewRef.current?.postMessage(messageString);
@@ -47,7 +43,9 @@ export function useMessageHandler({
 	return {
 		handleMessage,
 		actions: {
-			playNext,
+			playNext: () => {
+				postMessage({ type: InputMessageType.PlayNext });
+			},
 		},
 	};
 }
