@@ -20,24 +20,22 @@ function setupLogging() {
 
 function setupCommunication() {
 	document.addEventListener("message", (event) => {
-		const message = event.data;
-		console.log(message);
+		try {
+			const message = JSON.parse(event.data);
 
-		switch (message.type) {
-			case "play-next":
-				document.dispatchEvent(new CustomEvent("play-next"));
-				break;
-			default:
-				console.warn(`Unknown message type: ${message.type}`);
+			switch (message.type) {
+				case "play-next":
+					// Handle play next event
+					console.log("Play Next");
+					break;
+				default:
+					console.warn(`Unknown message type: '${message.type}'`);
+			}
+		} catch (error) {
+			console.error("Error handling message:", error);
 		}
 	});
 }
-
-// TODO: separate later
-document.addEventListener("play-next", () => {
-	// Handle play next event
-	console.log("Play Next");
-});
 
 setupLogging();
 setupCommunication();

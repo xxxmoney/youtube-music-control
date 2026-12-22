@@ -33,8 +33,6 @@ export function useMessageHandler({
 		const messageString = event.nativeEvent.data as string;
 		const message = JSON.parse(messageString) as OutputMessage;
 
-		console.debug(`WebView Message: '${message}'`);
-
 		switch (message.type) {
 			case OutputMessageType.Console:
 				// TODO: add zod validation
