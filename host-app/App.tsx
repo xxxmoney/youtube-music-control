@@ -6,7 +6,9 @@ export default function App() {
 		<View style={styles.container}>
 			<Text style={styles.title}>YouTube Music Control</Text>
 
-			<ScrollView>{/* TODO: put web view here */}</ScrollView>
+			<ScrollView style={styles.playback}>
+				{/* TODO: put web view here */}
+			</ScrollView>
 
 			<StatusBar style="auto" />
 		</View>
@@ -22,6 +24,10 @@ const styles = StyleSheet.create({
 		paddingInline: 20,
 		paddingBlock: 50,
 		gap: 20,
+	},
+
+	playback: {
+		flex: 1,
 	},
 
 	title: {
