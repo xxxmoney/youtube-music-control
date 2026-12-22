@@ -11,7 +11,7 @@ export default function App() {
 				window.ReactNativeWebView.postMessage(
 					JSON.stringify({
 						type: "console",
-						data: { level: type, log: log },
+						data: { level: level, log: log },
 					}),
 				);
 			}
@@ -22,7 +22,8 @@ export default function App() {
 				info: (log) => consoleLog("info", log),
 				warn: (log) => consoleLog("warn", log),
 				error: (log) => consoleLog("error", log),
-			};`;
+			};
+			true;`;
 
 	function handleMessage(event: WebViewMessageEvent) {
 		console.log(event);
@@ -30,7 +31,8 @@ export default function App() {
 
 	function scrollToBottom() {
 		webViewRef.current?.injectJavaScript(`
-			document.body.style.backgroundColor = "blue";
+			console.log("Scrolling to bottom");
+			window.scrollTo(0, document.body.scrollHeight);
 			true;
 		`);
 	}
