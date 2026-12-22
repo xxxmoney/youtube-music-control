@@ -21,21 +21,22 @@ const styles = StyleSheet.create({
 	container: {
 		flexGrow: 1,
 
-		backgroundColor: "#fff",
-		alignItems: "center",
-		justifyContent: "center",
 		paddingInline: 20,
 		paddingBlock: 50,
 		gap: 20,
+
+		backgroundColor: "#fff",
 	},
 
 	playback: {
 		flexGrow: 1,
-		minWidth: "100%",
 	},
 
 	title: {
+		textAlign: "center",
+
 		fontSize: 24,
+
 		fontWeight: "bold",
 	},
 });
