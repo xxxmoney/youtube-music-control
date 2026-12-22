@@ -1,13 +1,12 @@
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
-import WebView from "react-native-webview";
+import WebView, { type WebViewMessageEvent } from "react-native-webview";
 
 export default function App() {
 	const webViewRef = useRef<WebView<unknown>>(null);
 
-	function setupLogging() {
-		webViewRef.current?.injectJavaScript(`
+	const loggingScript = `
 			function consoleLog(level, log) {
 				window.ReactNativeWebView.postMessage(
 					JSON.stringify({
@@ -23,22 +22,25 @@ export default function App() {
 				info: (log) => consoleLog("info", log),
 				warn: (log) => consoleLog("warn", log),
 				error: (log) => consoleLog("error", log),
-			};`);
-	}
+			};`;
 
-	function handleMessage(event: string) {
+	function handleMessage(event: WebViewMessageEvent) {
 		console.log(event);
 	}
 
 	function scrollToBottom() {
 		webViewRef.current?.injectJavaScript(`
-			console.log("Hello from web view!");
+			document.body.style.backgroundColor = "blue";
+			true;
 		`);
 	}
 
-	useEffect(() => {
-		setupLogging();
-	}, [webViewRef]);
+	setTimeout(() => {
+		webViewRef.current?.injectJavaScript(`
+		  document.body.style.backgroundColor = "yellow";
+		  true;
+		`);
+	}, 3000);
 
 	return (
 		<View style={styles.container}>
@@ -48,6 +50,7 @@ export default function App() {
 				ref={webViewRef}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
+				injectedJavaScript={loggingScript}
 				onMessage={handleMessage}
 			/>
 
