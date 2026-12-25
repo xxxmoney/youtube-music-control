@@ -3,10 +3,10 @@ import { Button, StyleSheet } from "react-native";
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
 import type { LogData } from "../web-view/messaging/log";
 import {
-	type InputMessage,
-	InputMessageType,
-	type OutputMessage,
-	OutputMessageType,
+	type SentMessage,
+	SentMessageType,
+	type ReceivedMessage,
+	ReceivedMessageType,
 } from "../web-view/messaging/message";
 import { script } from "../web-view/scripts/generated/script";
 
@@ -14,11 +14,11 @@ export default function YouTubeMusic() {
 	const webViewRef = useRef<WebView<unknown>>(null);
 
 	function togglePlay() {
-		postMessage({ type: InputMessageType.TogglePlay });
+		postMessage({ type: SentMessageType.TogglePlay });
 	}
 
 	function playNext() {
-		postMessage({ type: InputMessageType.PlayNext });
+		postMessage({ type: SentMessageType.PlayNext });
 	}
 
 	function handleConsoleMessage(logData: LogData) {
@@ -27,16 +27,16 @@ export default function YouTubeMusic() {
 		);
 	}
 
-	function postMessage(message: InputMessage) {
+	function postMessage(message: SentMessage) {
 		const messageString = JSON.stringify(message);
 		webViewRef.current?.postMessage(messageString);
 	}
 	function handleMessage(event: WebViewMessageEvent) {
 		const messageString = event.nativeEvent.data as string;
-		const message = JSON.parse(messageString) as OutputMessage;
+		const message = JSON.parse(messageString) as ReceivedMessage;
 
 		switch (message.type) {
-			case OutputMessageType.Console:
+			case ReceivedMessageType.Console:
 				// TODO: add zod validation
 				handleConsoleMessage(message.data as LogData);
 				break;

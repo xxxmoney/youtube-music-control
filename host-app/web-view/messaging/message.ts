@@ -1,20 +1,20 @@
-export enum OutputMessageType {
+export enum ReceivedMessageType {
 	Console = "console",
 	// TODO
 }
 
-export enum InputMessageType {
+export enum SentMessageType {
 	TogglePlay = "toggle-play",
 	PlayNext = "play-next",
 	// TODO
 }
 
-export type OutputMessage = {
-	type: OutputMessageType;
+export type ReceivedMessage = {
+	type: ReceivedMessageType;
 	data?: object;
 };
 
-export type InputMessage = {
-	type: InputMessageType;
+export type SentMessage = {
+	type: SentMessageType;
 	data?: object;
 };
