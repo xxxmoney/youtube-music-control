@@ -1,4 +1,4 @@
-export const script = `// web-view/scripts/src/handlers/playback.handler.ts
+export const script = `// web-view/scripts/src/receivers/playback.receiver.ts
 function togglePlay() {
   const button = document.getElementById("play-pause-button");
   if (!button) {
@@ -19,26 +19,8 @@ function playNext() {
   throw new Error("Play Next functionality not implemented yet");
 }
 
-// web-view/scripts/src/index.ts
-function setupLogging() {
-  function consoleLog(level, message) {
-    window.ReactNativeWebView.postMessage(
-      JSON.stringify({
-        type: "console" /* Console */,
-        data: { level, message }
-      })
-    );
-  }
-  console = {
-    ...console,
-    log: (log) => consoleLog("log", log),
-    debug: (log) => consoleLog("debug", log),
-    info: (log) => consoleLog("info", log),
-    warn: (log) => consoleLog("warn", log),
-    error: (log, error) => consoleLog("error", { log, error })
-  };
-}
-function setupCommunication() {
+// web-view/scripts/src/receivers/setup.ts
+function setupReceivers() {
   document.addEventListener("message", (event) => {
     try {
       const data = event.data;
@@ -67,9 +49,34 @@ function setupCommunication() {
     }
   });
 }
+
+// web-view/scripts/src/senders/sender.ts
+function sendMessage(message) {
+  window.ReactNativeWebView.postMessage(JSON.stringify(message));
+}
+
+// web-view/scripts/src/senders/logging.sender.ts
+function setupLoggingSender() {
+  function consoleLog(level, message) {
+    sendMessage({
+      type: "console" /* Console */,
+      data: { level, message }
+    });
+  }
+  console = {
+    ...console,
+    log: (log) => consoleLog("log", log),
+    debug: (log) => consoleLog("debug", log),
+    info: (log) => consoleLog("info", log),
+    warn: (log) => consoleLog("warn", log),
+    error: (log, error) => consoleLog("error", { log, error })
+  };
+}
+
+// web-view/scripts/src/index.ts
 if (!window.webViewScriptInitialized) {
-  setupLogging();
-  setupCommunication();
+  setupLoggingSender();
+  setupReceivers();
 }
 window.webViewScriptInitialized = true;
 `;
