@@ -1,35 +1,34 @@
-// TODO: use esbuild here - pros: can use ts, importing from project, etc
-
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	writeFileSync,
-} from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { build } from "esbuild";
 
 const basePath = resolve(import.meta.dirname);
-const scriptsPath = join(basePath, "./src");
+const sourcePath = join(basePath, "./src");
 const generatedPath = join(basePath, "./generated");
 
-if (!existsSync(generatedPath)) {
-	mkdirSync(generatedPath);
-}
+const bundledScriptPath = join(generatedPath, "script.js");
 
-const files = readdirSync(scriptsPath).filter((file) => file.endsWith(".js"));
+// Bundle the source .ts files into single .js file
+await build({
+	entryPoints: [`${sourcePath}/*.ts`],
+	bundle: true,
+	format: "esm",
+	outfile: bundledScriptPath,
+});
 
-for (const file of files) {
-	const fileName = basename(file, ".js");
+// Read the bundled script and format it
+const scriptContent = readFileSync(bundledScriptPath, "utf-8");
+const formattedScriptContent = formatScriptContent(scriptContent);
 
-	const inputPath = join(scriptsPath, `${fileName}.js`);
-	const outputPath = join(generatedPath, `${fileName}.ts`);
+// Save as the export syntaxx raw script in .ts file
+const formattedScriptPath = join(generatedPath, "script.ts");
+writeFileSync(formattedScriptPath, formattedScriptContent);
 
-	const content = readFileSync(inputPath).toString("utf-8");
-	const formattedContent = formatContent(content);
-	writeFileSync(outputPath, formattedContent);
-}
+// Remove the bundled .js file
+rmSync(bundledScriptPath);
 
-function formatContent(content) {
-	return `export const script = \`${content.replaceAll("`", "\\`").replaceAll("$", "\\$")} true;\``;
+function formatScriptContent(content) {
+	const formatted = content.replaceAll("`", "\\`").replaceAll("$", "\\$");
+
+	return `export const script = \`${formatted}\`;`;
 }

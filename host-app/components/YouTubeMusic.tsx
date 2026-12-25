@@ -8,7 +8,7 @@ import {
 	type OutputMessage,
 	OutputMessageType,
 } from "../web-view/messaging/message";
-import { script as initializeScript } from "../web-view/scripts/generated/initialize";
+import { script } from "../web-view/scripts/generated/script";
 
 export default function YouTubeMusic() {
 	const webViewRef = useRef<WebView<unknown>>(null);
@@ -52,7 +52,7 @@ export default function YouTubeMusic() {
 				ref={webViewRef}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
-				injectedJavaScript={initializeScript}
+				injectedJavaScript={script}
 				onMessage={handleMessage}
 			/>
 
