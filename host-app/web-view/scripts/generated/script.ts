@@ -1,10 +1,30 @@
-export const script = `// web-view/scripts/src/index.ts
+export const script = `// web-view/scripts/src/handlers/playback.handler.ts
+function togglePlay() {
+  const button = document.getElementById("play-pause-button");
+  if (!button) {
+    throw new Error("Play/Pause button not found");
+  }
+  const isButtonFullyVisible = button.checkVisibility({
+    opacityProperty: true,
+    visibilityProperty: true,
+    contentVisibilityAuto: true
+  });
+  if (!isButtonFullyVisible) {
+    throw new Error("Play/Pause button not visible");
+  }
+  button.click();
+  console.debug(\`Clicked Toggle Play Button\`);
+}
+function playNext() {
+  throw new Error("Play Next functionality not implemented yet");
+}
+
+// web-view/scripts/src/index.ts
 function setupLogging() {
   function consoleLog(level, message) {
     window.ReactNativeWebView.postMessage(
       JSON.stringify({
         type: "console" /* Console */,
-        // TODO: use enum
         data: { level, message }
       })
     );
@@ -27,24 +47,14 @@ function setupCommunication() {
         return;
       }
       const message = JSON.parse(data);
+      console.log(\`Message: '\${message.type}'\`);
       switch (message.type) {
         case "toggle-play" /* TogglePlay */: {
-          const button = document.getElementById("play-pause-button");
-          if (button?.checkVisibility({
-            opacityProperty: true,
-            visibilityProperty: true,
-            contentVisibilityAuto: true
-          })) {
-            button.click();
-            console.debug(\`Clicked Toggle Play Button\`);
-          } else {
-            throw new Error("Play/Pause button not visible");
-          }
-          console.log("Toggled Play");
+          togglePlay();
           break;
         }
         case "play-next" /* PlayNext */:
-          console.log("Play Next");
+          playNext();
           break;
         default:
           console.warn(\`Unknown message type: '\${message.type}'\`);
