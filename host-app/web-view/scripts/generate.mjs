@@ -10,7 +10,7 @@ const bundledScriptPath = join(generatedPath, "script.js");
 
 // Bundle the source .ts files into single .js file
 await build({
-	entryPoints: [`${sourcePath}/*.ts`],
+	entryPoints: [`${sourcePath}/index.ts`],
 	bundle: true,
 	format: "esm",
 	outfile: bundledScriptPath,
