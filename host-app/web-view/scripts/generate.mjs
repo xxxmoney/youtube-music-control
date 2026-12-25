@@ -12,7 +12,7 @@ const bundledScriptPath = join(generatedPath, "script.js");
 await build({
 	entryPoints: [`${sourcePath}/index.ts`],
 	bundle: true,
-	format: "esm",
+	format: "iife",
 	outfile: bundledScriptPath,
 });
 
@@ -30,5 +30,5 @@ rmSync(bundledScriptPath);
 function formatScriptContent(content) {
 	const formatted = content.replaceAll("`", "\\`").replaceAll("$", "\\$");
 
-	return `export const script = \`${formatted}\`;`;
+	return `export const script = \`${formatted} true;\`;`; // Append true in script at end to prevent Android shenanigans
 }
