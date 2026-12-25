@@ -1,3 +1,5 @@
+// TODO: use esbuild here - pros: can use ts, importing from project, etc
+
 import {
 	existsSync,
 	mkdirSync,

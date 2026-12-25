@@ -1,8 +1,8 @@
 function setupLogging() {
-	function consoleLog(level, message) {
+	function consoleLog(level: string, message: string | object) {
 		window.ReactNativeWebView.postMessage(
 			JSON.stringify({
-				type: "console",
+				type: "console", // TODO: use enum
 				data: { level: level, message: message },
 			}),
 		);
@@ -10,6 +10,7 @@ function setupLogging() {
 
 	// biome-ignore lint/suspicious/noGlobalAssign: Redirect logging
 	console = {
+		...console,
 		log: (log) => consoleLog("log", log),
 		debug: (log) => consoleLog("debug", log),
 		info: (log) => consoleLog("info", log),
@@ -19,11 +20,18 @@ function setupLogging() {
 }
 
 function setupCommunication() {
-	document.addEventListener("message", (event) => {
+	document.addEventListener("message", (event: Event) => {
 		try {
-			const message = JSON.parse(event.data);
+			const data = (event as MessageEvent).data;
+			if (!data) {
+				console.warn("Received message with no data");
+				return;
+			}
+
+			const message = JSON.parse(data);
 
 			switch (message.type) {
+				// TODO: use enum
 				case "toggle-play": {
 					const button = document.getElementById("play-pause-button");
 					if (
@@ -51,7 +59,10 @@ function setupCommunication() {
 					console.warn(`Unknown message type: '${message.type}'`);
 			}
 		} catch (error) {
-			console.error("Error handling message", error.message);
+			console.error(
+				"Error handling message",
+				error instanceof Error ? error.message : error,
+			);
 		}
 	});
 }
