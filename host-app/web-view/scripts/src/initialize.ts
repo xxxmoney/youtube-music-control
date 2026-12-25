@@ -1,8 +1,10 @@
+import { InputMessageType, OutputMessageType } from "../../messaging/message";
+
 function setupLogging() {
 	function consoleLog(level: string, message: string | object) {
 		window.ReactNativeWebView.postMessage(
 			JSON.stringify({
-				type: "console", // TODO: use enum
+				type: OutputMessageType.Console, // TODO: use enum
 				data: { level: level, message: message },
 			}),
 		);
@@ -31,8 +33,8 @@ function setupCommunication() {
 			const message = JSON.parse(data);
 
 			switch (message.type) {
-				// TODO: use enum
-				case "toggle-play": {
+				case InputMessageType.TogglePlay: {
+					// TODO: move elsewhere to separate method
 					const button = document.getElementById("play-pause-button");
 					if (
 						button?.checkVisibility({
@@ -51,7 +53,7 @@ function setupCommunication() {
 
 					break;
 				}
-				case "play-next":
+				case InputMessageType.PlayNext:
 					// Handle play next event
 					console.log("Play Next");
 					break;
