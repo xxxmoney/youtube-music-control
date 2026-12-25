@@ -82,4 +82,4 @@ export const script = `"use strict";
   }
   window.webViewScriptInitialized = true;
 })();
-`; true;
+ true;`;
