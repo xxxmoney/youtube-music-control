@@ -6,7 +6,9 @@ export function setupReceivers() {
 		try {
 			const data = (event as MessageEvent).data;
 			if (!data) {
-				console.warn("Received message with no data");
+				console.warn(
+					`Received message with no data from event: '${JSON.stringify(event)}'`,
+				);
 				return;
 			}
 
