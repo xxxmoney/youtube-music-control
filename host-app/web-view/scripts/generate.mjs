@@ -20,7 +20,7 @@ await build({
 const scriptContent = readFileSync(bundledScriptPath, "utf-8");
 const formattedScriptContent = formatScriptContent(scriptContent);
 
-// Save as the export syntaxx raw script in .ts file
+// Save as the export syntax raw script in .ts file
 const formattedScriptPath = join(generatedPath, "script.ts");
 writeFileSync(formattedScriptPath, formattedScriptContent);
 
