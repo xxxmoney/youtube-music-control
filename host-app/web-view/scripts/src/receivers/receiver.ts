@@ -1,7 +1,7 @@
 import { type AppToWebView, AppToWebViewType } from "../../../messaging/types";
 import { playNext, togglePlay } from "./playback.receiver";
 
-export function setupReceivers() {
+export function setupReceivers(): void {
 	document.addEventListener("message", async (event: Event) => {
 		try {
 			const data = (event as MessageEvent).data;

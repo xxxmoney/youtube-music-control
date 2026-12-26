@@ -23,7 +23,9 @@ export function playNext() {
 	throw new Error("Play Next functionality not implemented yet");
 }
 
-async function waitForPlayPauseButtonToggle(visibleButton: HTMLElement) {
+async function waitForPlayPauseButtonToggle(
+	visibleButton: HTMLElement,
+): Promise<void> {
 	const maxRetryCount = 5;
 
 	// Click until the state has changed
