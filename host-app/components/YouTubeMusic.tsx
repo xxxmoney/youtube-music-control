@@ -1,49 +1,11 @@
 import { Button, StyleSheet } from "react-native";
-import WebView, { type WebViewMessageEvent } from "react-native-webview";
-import { setWebViewRef, webViewRef } from "../web-view/messaging/bridge";
-import type { LogData } from "../web-view/messaging/types";
-import {
-	type ReceivedMessage,
-	ReceivedMessageType,
-	type SentMessage,
-	SentMessageType,
-} from "../web-view/messaging/types";
+import WebView from "react-native-webview";
+import { setWebViewRef } from "../web-view/messaging/bridge";
+import { handleSentMessage } from "../web-view/messaging/receivers/receiver";
+import { togglePlay } from "../web-view/messaging/senders/playback.sender";
 import { script } from "../web-view/scripts/generated/script";
 
 export default function YouTubeMusic() {
-	function togglePlay() {
-		postMessage({ type: ReceivedMessageType.TogglePlay });
-	}
-
-	function playNext() {
-		postMessage({ type: ReceivedMessageType.PlayNext });
-	}
-
-	function handleConsoleMessage(logData: LogData) {
-		console.debug(
-			`WebView Console [${logData.level}]: ${typeof logData.message === "string" ? logData.message : JSON.stringify(logData.message)}`,
-		);
-	}
-
-	function postMessage(message: ReceivedMessage) {
-		const messageString = JSON.stringify(message);
-		webViewRef?.postMessage(messageString);
-	}
-	function handleMessage(event: WebViewMessageEvent) {
-		const messageString = event.nativeEvent.data as string;
-		const message = JSON.parse(messageString) as SentMessage;
-
-		switch (message.type) {
-			case SentMessageType.Console:
-				// TODO: add zod validation
-				handleConsoleMessage(message.data as LogData);
-				break;
-			default:
-				console.warn(`Unknown message type: '${message.type}'`);
-				break;
-		}
-	}
-
 	return (
 		<>
 			<WebView
@@ -51,7 +13,7 @@ export default function YouTubeMusic() {
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
 				injectedJavaScript={script}
-				onMessage={handleMessage}
+				onMessage={handleSentMessage}
 			/>
 
 			<Button
