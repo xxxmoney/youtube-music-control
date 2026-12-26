@@ -14,6 +14,7 @@ export default function YouTubeMusic() {
 				source={{ uri: "https://music.youtube.com" }}
 				injectedJavaScript={script}
 				onMessage={handleSentMessage}
+				mediaPlaybackRequiresUserAction={false}
 			/>
 
 			<Button

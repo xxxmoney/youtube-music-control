@@ -1,4 +1,56 @@
-export function togglePlay() {
+let isTogglingPlay = false;
+
+export async function togglePlay() {
+	if (isTogglingPlay) {
+		console.warn("Already toggling play, ignoring request");
+		return;
+	}
+
+	isTogglingPlay = true;
+
+	try {
+		const visibleButton = getVisiblePlayPauseButton();
+
+		await waitForPlayPauseButtonToggle(visibleButton);
+
+		console.debug(`Clicked Toggle Play Button`);
+	} finally {
+		isTogglingPlay = false;
+	}
+}
+
+export function playNext() {
+	throw new Error("Play Next functionality not implemented yet");
+}
+
+async function waitForPlayPauseButtonToggle(visibleButton: HTMLElement) {
+	// Click until the state has changed
+	const previousState = visibleButton.getAttribute("aria-label");
+	while (true) {
+		visibleButton.click();
+
+		// TODO: add loading animation start
+
+		await new Promise((resolve) => setTimeout(resolve, 500));
+
+		const currentState = visibleButton.getAttribute("aria-label");
+
+		if (previousState !== currentState) {
+			// TODO: add loading animation stop
+
+			console.debug(
+				`Play state changed from "${previousState}" to "${currentState}"`,
+			);
+			break;
+		}
+
+		console.debug(
+			`Play state did not change from ${previousState} after clicking, retrying...`,
+		);
+	}
+}
+
+export function getVisiblePlayPauseButton(): HTMLElement {
 	const buttons: NodeListOf<HTMLElement> = document.querySelectorAll(
 		"#play-pause-button button, #play-pause-button-mweb button",
 	);
@@ -21,10 +73,5 @@ export function togglePlay() {
 		console.warn("Too many visible Play/Pause buttons found, using first");
 	}
 
-	visibleButtons[0].click();
-	console.debug(`Clicked Toggle Play Button`);
-}
-
-export function playNext() {
-	throw new Error("Play Next functionality not implemented yet");
+	return visibleButtons[0];
 }
