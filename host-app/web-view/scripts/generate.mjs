@@ -28,7 +28,7 @@ writeFileSync(formattedScriptPath, formattedScriptContent);
 rmSync(bundledScriptPath);
 
 function formatScriptContent(content) {
-	const formatted = JSON.stringify(content); // To escape special characters
+	const formatted = content.replaceAll("`", "\\`").replaceAll("$", "\\$");
 
 	return `export const script = \`${formatted} true;\`;`; // Append true in script at end to prevent Android shenanigans
 }

@@ -1,15 +1,15 @@
 import type { WebViewMessageEvent } from "react-native-webview";
-import { type LogData, type SentMessage, SentMessageType } from "../types";
+import { type LogData, type WebViewToApp, WebViewToAppType } from "../types";
 import { logMessage } from "./console.receiver";
 
 export function handleSentMessage(event: WebViewMessageEvent) {
 	const messageString = event.nativeEvent.data as string;
-	const message = JSON.parse(messageString) as SentMessage;
+	const message = JSON.parse(messageString) as WebViewToApp;
 
 	// TODO: add zod validation
 
 	switch (message.type) {
-		case SentMessageType.Console:
+		case WebViewToAppType.Console:
 			logMessage(message.data as LogData);
 			break;
 		default:

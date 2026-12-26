@@ -1,10 +1,10 @@
-import { SentMessageType } from "../../../messaging/types";
+import { WebViewToAppType } from "../../../messaging/types";
 import { sendMessage } from "./sender";
 
 export function setupLoggingSender() {
 	function consoleLog(level: string, message: string | object) {
 		sendMessage({
-			type: SentMessageType.Console,
+			type: WebViewToAppType.Console,
 			data: { level, message },
 		});
 	}

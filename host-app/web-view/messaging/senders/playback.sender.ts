@@ -1,10 +1,10 @@
-import { ReceivedMessageType } from "../types";
+import { AppToWebViewType } from "../types";
 import { postMessage } from "./sender";
 
 export function togglePlay() {
-	postMessage({ type: ReceivedMessageType.TogglePlay });
+	postMessage({ type: AppToWebViewType.TogglePlay });
 }
 
 export function playNext() {
-	postMessage({ type: ReceivedMessageType.PlayNext });
+	postMessage({ type: AppToWebViewType.PlayNext });
 }

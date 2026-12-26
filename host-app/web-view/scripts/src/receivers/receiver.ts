@@ -1,6 +1,6 @@
 import {
-	type ReceivedMessage,
-	ReceivedMessageType,
+	type AppToWebView,
+	AppToWebViewType,
 } from "../../../messaging/types";
 import { playNext, togglePlay } from "./playback.receiver";
 
@@ -15,16 +15,16 @@ export function setupReceivers() {
 				return;
 			}
 
-			const message = JSON.parse(data) as ReceivedMessage;
+			const message = JSON.parse(data) as AppToWebView;
 
 			console.log(`Message: '${message.type}'`);
 
 			switch (message.type) {
-				case ReceivedMessageType.TogglePlay: {
+				case AppToWebViewType.TogglePlay: {
 					togglePlay();
 					break;
 				}
-				case ReceivedMessageType.PlayNext:
+				case AppToWebViewType.PlayNext:
 					playNext();
 					break;
 				default:

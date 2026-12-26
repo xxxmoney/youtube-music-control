@@ -1,5 +1,5 @@
-import type { SentMessage } from "../../../messaging/types";
+import type { WebViewToApp } from "../../../messaging/types";
 
-export function sendMessage(message: SentMessage): void {
+export function sendMessage(message: WebViewToApp): void {
 	window.ReactNativeWebView.postMessage(JSON.stringify(message));
 }
