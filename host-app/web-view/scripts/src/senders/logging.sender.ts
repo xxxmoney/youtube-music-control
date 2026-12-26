@@ -1,10 +1,10 @@
-import { ReceivedMessageType } from "../../../messaging/message";
+import { SentMessageType } from "../../../messaging/message";
 import { sendMessage } from "./sender";
 
 export function setupLoggingSender() {
 	function consoleLog(level: string, message: string | object) {
 		sendMessage({
-			type: ReceivedMessageType.Console,
+			type: SentMessageType.Console,
 			data: { level, message },
 		});
 	}

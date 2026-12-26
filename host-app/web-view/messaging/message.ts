@@ -1,26 +1,26 @@
 /**
- * Received message from POV of the app (so web-view sends this)
+ * Message that web view sends to the app
  */
-export enum ReceivedMessageType {
+export enum SentMessageType {
 	Console = "console",
 	// TODO
 }
 
 /**
- * Sent message from POV of the app (so web-view receives this)
+ * Message that web view receives from the app
  */
-export enum SentMessageType {
+export enum ReceivedMessageType {
 	TogglePlay = "toggle-play",
 	PlayNext = "play-next",
 	// TODO
 }
 
-export type ReceivedMessage = {
-	type: ReceivedMessageType;
+export type SentMessage = {
+	type: SentMessageType;
 	data?: object;
 };
 
-export type SentMessage = {
-	type: SentMessageType;
+export type ReceivedMessage = {
+	type: ReceivedMessageType;
 	data?: object;
 };

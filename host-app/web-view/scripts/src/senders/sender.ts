@@ -1,5 +1,5 @@
-import type { ReceivedMessage } from "../../../messaging/message";
+import type { SentMessage } from "../../../messaging/message";
 
-export function sendMessage(message: ReceivedMessage): void {
+export function sendMessage(message: SentMessage): void {
 	window.ReactNativeWebView.postMessage(JSON.stringify(message));
 }

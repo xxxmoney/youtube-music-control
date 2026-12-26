@@ -1,4 +1,7 @@
-import { SentMessageType } from "../../../messaging/message";
+import {
+	type ReceivedMessage,
+	ReceivedMessageType,
+} from "../../../messaging/message";
 import { playNext, togglePlay } from "./playback.receiver";
 
 export function setupReceivers() {
@@ -12,16 +15,16 @@ export function setupReceivers() {
 				return;
 			}
 
-			const message = JSON.parse(data);
+			const message = JSON.parse(data) as ReceivedMessage;
 
 			console.log(`Message: '${message.type}'`);
 
 			switch (message.type) {
-				case SentMessageType.TogglePlay: {
+				case ReceivedMessageType.TogglePlay: {
 					togglePlay();
 					break;
 				}
-				case SentMessageType.PlayNext:
+				case ReceivedMessageType.PlayNext:
 					playNext();
 					break;
 				default:
