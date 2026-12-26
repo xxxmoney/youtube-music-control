@@ -24,18 +24,18 @@ export function playNext() {
 }
 
 async function waitForPlayPauseButtonToggle(visibleButton: HTMLElement) {
-	const maxRetries = 5;
+	const maxRetryCount = 5;
 
 	// Click until the state has changed
 	const previousState = visibleButton.getAttribute("aria-label");
 
-	let retries = 0;
-	while (retries < maxRetries) {
+	let retryCount = 1;
+	while (retryCount <= maxRetryCount) {
 		visibleButton.click();
 
 		// TODO: add loading animation start
 
-		await new Promise((resolve) => setTimeout(resolve, 500));
+		await new Promise((resolve) => setTimeout(resolve, 1000));
 
 		const currentState = visibleButton.getAttribute("aria-label");
 
@@ -49,10 +49,16 @@ async function waitForPlayPauseButtonToggle(visibleButton: HTMLElement) {
 		}
 
 		console.debug(
-			`Play state did not change from ${previousState} after clicking, retrying...`,
+			`Play state did not change from '${previousState}' after clicking, retry ${retryCount}/${maxRetryCount}`,
 		);
 
-		retries++;
+		retryCount++;
+	}
+
+	if (retryCount === maxRetryCount) {
+		console.warn(
+			`Play state did not change from '${previousState}' after '${maxRetryCount}' retries`,
+		);
 	}
 }
 

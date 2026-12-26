@@ -20,12 +20,12 @@ export const script = `"use strict";
     throw new Error("Play Next functionality not implemented yet");
   }
   async function waitForPlayPauseButtonToggle(visibleButton) {
-    const maxRetries = 5;
+    const maxRetryCount = 5;
     const previousState = visibleButton.getAttribute("aria-label");
-    let retries = 0;
-    while (retries < maxRetries) {
+    let retryCount = 1;
+    while (retryCount <= maxRetryCount) {
       visibleButton.click();
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 1e3));
       const currentState = visibleButton.getAttribute("aria-label");
       if (previousState !== currentState) {
         console.debug(
@@ -34,9 +34,14 @@ export const script = `"use strict";
         break;
       }
       console.debug(
-        \`Play state did not change from \${previousState} after clicking, retrying...\`
+        \`Play state did not change from '\${previousState}' after clicking, retry \${retryCount}/\${maxRetryCount}\`
       );
-      retries++;
+      retryCount++;
+    }
+    if (retryCount === maxRetryCount) {
+      console.warn(
+        \`Play state did not change from '\${previousState}' after '\${maxRetryCount}' retries\`
+      );
     }
   }
   function getVisiblePlayPauseButton() {
