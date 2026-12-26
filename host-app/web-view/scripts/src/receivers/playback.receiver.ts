@@ -55,7 +55,7 @@ async function waitForPlayPauseButtonToggle(visibleButton: HTMLElement) {
 		retryCount++;
 	}
 
-	if (retryCount < maxRetryCount) {
+	if (retryCount > maxRetryCount) {
 		console.warn(
 			`Play state did not change from '${previousState}' after '${maxRetryCount}' retries`,
 		);
