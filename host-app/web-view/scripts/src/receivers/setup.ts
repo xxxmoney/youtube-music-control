@@ -1,7 +1,7 @@
 import {
 	type ReceivedMessage,
 	ReceivedMessageType,
-} from "../../../messaging/message";
+} from "../../../messaging/types";
 import { playNext, togglePlay } from "./playback.receiver";
 
 export function setupReceivers() {

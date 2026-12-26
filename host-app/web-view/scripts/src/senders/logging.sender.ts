@@ -1,4 +1,4 @@
-import { SentMessageType } from "../../../messaging/message";
+import { SentMessageType } from "../../../messaging/types";
 import { sendMessage } from "./sender";
 
 export function setupLoggingSender() {

@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import { Button, StyleSheet } from "react-native";
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
-import type { LogData } from "../web-view/messaging/log";
+import type { LogData } from "../web-view/messaging/types";
 import {
 	type ReceivedMessage,
 	ReceivedMessageType,
 	type SentMessage,
 	SentMessageType,
-} from "../web-view/messaging/message";
+} from "../web-view/messaging/types";
 import { script } from "../web-view/scripts/generated/script";
 
 export default function YouTubeMusic() {
