@@ -27,7 +27,10 @@
   - `receivers` - receives messages from WebView
   - `senders` - sends messages to WebView
 - `web-view/scripts` - WebView scripts handles messages
-  - `generated` - generated script for WebView (from `generate.mjs`)
+  - `generated` - generated script for WebView
+    - from `generate.mjs`
+      - Generates script as string that is used as export in `generated/script.ts`
+      - Which is then injected into WebView via `injectedJavaScript` prop
   - `src` - source scripts for WebView
     - `index.ts` - main entry point
     - `receivers` - receives messages from App
