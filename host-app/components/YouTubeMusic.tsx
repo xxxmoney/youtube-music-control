@@ -9,7 +9,7 @@ export default function YouTubeMusic() {
 	return (
 		<>
 			<WebView
-				ref={(ref) => setWebViewRef(ref)}
+				ref={setWebViewRef}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
 				injectedJavaScript={script}
