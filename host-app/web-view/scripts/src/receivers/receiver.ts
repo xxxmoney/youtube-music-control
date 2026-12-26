@@ -1,11 +1,8 @@
-import {
-	type AppToWebView,
-	AppToWebViewType,
-} from "../../../messaging/types";
+import { type AppToWebView, AppToWebViewType } from "../../../messaging/types";
 import { playNext, togglePlay } from "./playback.receiver";
 
 export function setupReceivers() {
-	document.addEventListener("message", (event: Event) => {
+	document.addEventListener("message", async (event: Event) => {
 		try {
 			const data = (event as MessageEvent).data;
 			if (!data) {
@@ -21,7 +18,7 @@ export function setupReceivers() {
 
 			switch (message.type) {
 				case AppToWebViewType.TogglePlay: {
-					togglePlay();
+					await togglePlay();
 					break;
 				}
 				case AppToWebViewType.PlayNext:

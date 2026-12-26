@@ -20,8 +20,10 @@ export const script = `"use strict";
     throw new Error("Play Next functionality not implemented yet");
   }
   async function waitForPlayPauseButtonToggle(visibleButton) {
+    const maxRetries = 5;
     const previousState = visibleButton.getAttribute("aria-label");
-    while (true) {
+    let retries = 0;
+    while (retries < maxRetries) {
       visibleButton.click();
       await new Promise((resolve) => setTimeout(resolve, 500));
       const currentState = visibleButton.getAttribute("aria-label");
@@ -34,6 +36,7 @@ export const script = `"use strict";
       console.debug(
         \`Play state did not change from \${previousState} after clicking, retrying...\`
       );
+      retries++;
     }
   }
   function getVisiblePlayPauseButton() {
@@ -60,7 +63,7 @@ export const script = `"use strict";
 
   // web-view/scripts/src/receivers/receiver.ts
   function setupReceivers() {
-    document.addEventListener("message", (event) => {
+    document.addEventListener("message", async (event) => {
       try {
         const data = event.data;
         if (!data) {
@@ -73,7 +76,7 @@ export const script = `"use strict";
         console.log(\`Message: '\${message.type}'\`);
         switch (message.type) {
           case "toggle-play" /* TogglePlay */: {
-            togglePlay();
+            await togglePlay();
             break;
           }
           case "play-next" /* PlayNext */:
