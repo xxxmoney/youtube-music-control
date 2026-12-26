@@ -17,21 +17,25 @@
 
 ## App <-> WebView
 
-- [postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) is used to communicate from WebView
-  - In WebApp script calls `window.ReactNativeWebView.postMessage(message)`
-  - In App listens to `onMessage` event of WebView
-  - [Inspiration](https://stackoverflow.com/questions/53560744/javascript-console-log-in-a-react-native-webview)
-- `onMessage` handler on WebView is used to receive messages from WebView - fired by `postMessage
-- Script injection to WebView
-  - To make it easier to write, scripts are written in `web-view/scripts/src/*.ts`
-    - `web-view/scripts/src/receivers/*.ts` - scripts that receive messages from outside (App)
-    - `web-view/scripts/src/senders/*.ts` - scripts that send messages to outside (App)
-  - So they can be used, `web-view/generate.mjs` generates bundle raw string script exported in `web-view/scripts/generated/script.ts`
-    - Raw string script because that is used in `injectedJavaScript` prop of WebView
+- TLDR
+  - [postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) is used to communicate from WebView
+    - In WebApp script calls `window.ReactNativeWebView.postMessage(message)`
+    - In App listens to `onMessage` event of WebView
+    - [Inspiration](https://stackoverflow.com/questions/53560744/javascript-console-log-in-a-react-native-webview)
+- `./web-view/messaging` - App handles messages
+  - `bridge.ts` - holds registered WebView ref
+  - `receivers` - receives messages from WebView
+  - `senders` - sends messages to WebView
+- `web-view/scripts` - WebView scripts handles messages
+  - `generated` - generated script for WebView (from `generate.mjs`)
+  - `src` - source scripts for WebView
+    - `index.ts` - main entry point
+    - `receivers` - receives messages from App
+    - `senders` - sends messages to App
 
 ## Dependencies
 
-- For Expo Go development (ie to work in the mobile view)
+- For Expo development (ie to work in the mobile view)
   - `npx expo install [PACKAGE_NAME]`
 - Just for the project (ie linting, etc)
   - `npm install [PACKAGE_NAME]`
