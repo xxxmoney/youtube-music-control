@@ -1,6 +1,6 @@
-import { useRef } from "react";
 import { Button, StyleSheet } from "react-native";
 import WebView, { type WebViewMessageEvent } from "react-native-webview";
+import { setWebViewRef, webViewRef } from "../web-view/messaging/bridge";
 import type { LogData } from "../web-view/messaging/types";
 import {
 	type ReceivedMessage,
@@ -11,8 +11,6 @@ import {
 import { script } from "../web-view/scripts/generated/script";
 
 export default function YouTubeMusic() {
-	const webViewRef = useRef<WebView<unknown>>(null);
-
 	function togglePlay() {
 		postMessage({ type: ReceivedMessageType.TogglePlay });
 	}
@@ -29,7 +27,7 @@ export default function YouTubeMusic() {
 
 	function postMessage(message: ReceivedMessage) {
 		const messageString = JSON.stringify(message);
-		webViewRef.current?.postMessage(messageString);
+		webViewRef?.postMessage(messageString);
 	}
 	function handleMessage(event: WebViewMessageEvent) {
 		const messageString = event.nativeEvent.data as string;
@@ -49,7 +47,7 @@ export default function YouTubeMusic() {
 	return (
 		<>
 			<WebView
-				ref={webViewRef}
+				ref={(ref) => setWebViewRef(ref)}
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
 				injectedJavaScript={script}

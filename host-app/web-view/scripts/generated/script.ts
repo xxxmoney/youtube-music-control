@@ -13,7 +13,7 @@ export const script = `"use strict";
     throw new Error("Play Next functionality not implemented yet");
   }
 
-  // web-view/scripts/src/receivers/setup.ts
+  // web-view/scripts/src/receivers/receiver.ts
   function setupReceivers() {
     document.addEventListener("message", (event) => {
       try {
