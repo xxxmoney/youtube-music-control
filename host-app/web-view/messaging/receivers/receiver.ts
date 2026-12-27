@@ -2,7 +2,7 @@ import type { WebViewMessageEvent } from "react-native-webview";
 import { type LogData, type WebViewToApp, WebViewToAppType } from "../types";
 import { logMessage } from "./console.receiver";
 
-export function handleSentMessage(event: WebViewMessageEvent): void {
+export function handleWebViewMessage(event: WebViewMessageEvent): void {
 	const messageString = event.nativeEvent.data as string;
 	const message = JSON.parse(messageString) as WebViewToApp;
 

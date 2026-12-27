@@ -1,7 +1,7 @@
 import { Button, StyleSheet } from "react-native";
 import WebView from "react-native-webview";
 import { setWebViewRef } from "../web-view/messaging/bridge";
-import { handleSentMessage } from "../web-view/messaging/receivers/receiver";
+import { handleWebViewMessage } from "../web-view/messaging/receivers/receiver";
 import { togglePlay } from "../web-view/messaging/senders/playback.sender";
 import { script } from "../web-view/scripts/generated/script";
 
@@ -13,7 +13,7 @@ export default function YouTubeMusic() {
 				style={styles.playback}
 				source={{ uri: "https://music.youtube.com" }}
 				injectedJavaScript={script}
-				onMessage={handleSentMessage}
+				onMessage={handleWebViewMessage}
 				mediaPlaybackRequiresUserAction={false}
 			/>
 
