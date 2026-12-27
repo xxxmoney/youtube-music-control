@@ -15,7 +15,7 @@ export async function togglePlay() {
 
 		await waitForPlayPauseButtonToggle(visibleButton);
 
-		console.debug(`Clicked Toggle Play Button`);
+		console.debug(`Clicked Toggle Play/Pause Button`);
 	} finally {
 		if (visibleButton !== null) {
 			visibleButton.hidden = false;

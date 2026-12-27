@@ -13,7 +13,7 @@ export const script = `"use strict";
       visibleButton = getVisiblePlayPauseButton();
       visibleButton.hidden = true;
       await waitForPlayPauseButtonToggle(visibleButton);
-      console.debug(\`Clicked Toggle Play Button\`);
+      console.debug(\`Clicked Toggle Play/Pause Button\`);
     } finally {
       if (visibleButton !== null) {
         visibleButton.hidden = false;
