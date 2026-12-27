@@ -41,15 +41,11 @@ async function waitForPlayPauseButtonToggle(
 	while (retryCount <= maxRetryCount) {
 		visibleButton.click();
 
-		// TODO: add loading animation start
-
 		await new Promise((resolve) => setTimeout(resolve, 500));
 
 		const currentState = visibleButton.getAttribute("aria-label");
 
 		if (previousState !== currentState) {
-			// TODO: add loading animation stop
-
 			console.debug(
 				`Play state changed from "${previousState}" to "${currentState}"`,
 			);
