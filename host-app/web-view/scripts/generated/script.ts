@@ -8,16 +8,16 @@ export const script = `"use strict";
       return;
     }
     isTogglingPlay = true;
+    let visibleButton = null;
     try {
-      const visibleButton = getVisiblePlayPauseButton();
+      visibleButton = getVisiblePlayPauseButton();
       visibleButton.hidden = true;
-      try {
-        await waitForPlayPauseButtonToggle(visibleButton);
-      } finally {
-        visibleButton.hidden = false;
-      }
+      await waitForPlayPauseButtonToggle(visibleButton);
       console.debug(\`Clicked Toggle Play Button\`);
     } finally {
+      if (visibleButton !== null) {
+        visibleButton.hidden = false;
+      }
       isTogglingPlay = false;
     }
   }
