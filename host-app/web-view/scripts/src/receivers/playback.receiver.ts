@@ -12,8 +12,11 @@ export async function togglePlay() {
 		const visibleButton = getVisiblePlayPauseButton();
 
 		visibleButton.hidden = true;
-		await waitForPlayPauseButtonToggle(visibleButton);
-		visibleButton.hidden = false;
+		try {
+			await waitForPlayPauseButtonToggle(visibleButton);
+		} finally {
+			visibleButton.hidden = false;
+		}
 
 		console.debug(`Clicked Toggle Play Button`);
 	} finally {
@@ -28,7 +31,7 @@ export function playNext() {
 async function waitForPlayPauseButtonToggle(
 	visibleButton: HTMLButtonElement,
 ): Promise<void> {
-	const maxRetryCount = 5;
+	const maxRetryCount = 10;
 
 	// Click until the state has changed
 	const previousState = visibleButton.getAttribute("aria-label");

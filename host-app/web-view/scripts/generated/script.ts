@@ -11,8 +11,11 @@ export const script = `"use strict";
     try {
       const visibleButton = getVisiblePlayPauseButton();
       visibleButton.hidden = true;
-      await waitForPlayPauseButtonToggle(visibleButton);
-      visibleButton.hidden = false;
+      try {
+        await waitForPlayPauseButtonToggle(visibleButton);
+      } finally {
+        visibleButton.hidden = false;
+      }
       console.debug(\`Clicked Toggle Play Button\`);
     } finally {
       isTogglingPlay = false;
@@ -22,7 +25,7 @@ export const script = `"use strict";
     throw new Error("Play Next functionality not implemented yet");
   }
   async function waitForPlayPauseButtonToggle(visibleButton) {
-    const maxRetryCount = 5;
+    const maxRetryCount = 10;
     const previousState = visibleButton.getAttribute("aria-label");
     let retryCount = 1;
     while (retryCount <= maxRetryCount) {
