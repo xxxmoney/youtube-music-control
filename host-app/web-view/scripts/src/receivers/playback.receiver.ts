@@ -11,8 +11,8 @@ export async function togglePlay() {
 	let visibleButton: HTMLButtonElement | null = null;
 	try {
 		visibleButton = getVisiblePlayPauseButton();
-
 		visibleButton.hidden = true;
+
 		await waitForPlayPauseButtonToggle(visibleButton);
 
 		console.debug(`Clicked Toggle Play Button`);
@@ -20,6 +20,7 @@ export async function togglePlay() {
 		if (visibleButton !== null) {
 			visibleButton.hidden = false;
 		}
+
 		isTogglingPlay = false;
 	}
 }
