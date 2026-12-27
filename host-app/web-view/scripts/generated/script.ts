@@ -39,7 +39,7 @@ export const script = `"use strict";
         break;
       }
       console.debug(
-        \`Play state did not change from '\${previousState}' after clicking, retry \${retryCount}/\${maxRetryCount}\`
+        \`Play state did not change from '\${previousState}' after clicking, retry '\${retryCount}/\${maxRetryCount}'\`
       );
       retryCount++;
     }
