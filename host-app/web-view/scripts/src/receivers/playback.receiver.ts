@@ -11,7 +11,9 @@ export async function togglePlay() {
 	try {
 		const visibleButton = getVisiblePlayPauseButton();
 
+		visibleButton.hidden = true;
 		await waitForPlayPauseButtonToggle(visibleButton);
+		visibleButton.hidden = false;
 
 		console.debug(`Clicked Toggle Play Button`);
 	} finally {
@@ -24,7 +26,7 @@ export function playNext() {
 }
 
 async function waitForPlayPauseButtonToggle(
-	visibleButton: HTMLElement,
+	visibleButton: HTMLButtonElement,
 ): Promise<void> {
 	const maxRetryCount = 5;
 
@@ -37,7 +39,7 @@ async function waitForPlayPauseButtonToggle(
 
 		// TODO: add loading animation start
 
-		await new Promise((resolve) => setTimeout(resolve, 1000));
+		await new Promise((resolve) => setTimeout(resolve, 500));
 
 		const currentState = visibleButton.getAttribute("aria-label");
 
@@ -64,7 +66,7 @@ async function waitForPlayPauseButtonToggle(
 	}
 }
 
-export function getVisiblePlayPauseButton(): HTMLElement {
+export function getVisiblePlayPauseButton(): HTMLButtonElement {
 	const buttons: NodeListOf<HTMLElement> = document.querySelectorAll(
 		"#play-pause-button button, #play-pause-button-mweb button",
 	);
@@ -87,5 +89,5 @@ export function getVisiblePlayPauseButton(): HTMLElement {
 		console.warn("Too many visible Play/Pause buttons found, using first");
 	}
 
-	return visibleButtons[0];
+	return visibleButtons[0] as HTMLButtonElement;
 }

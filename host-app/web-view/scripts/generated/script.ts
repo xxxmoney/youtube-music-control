@@ -10,7 +10,9 @@ export const script = `"use strict";
     isTogglingPlay = true;
     try {
       const visibleButton = getVisiblePlayPauseButton();
+      visibleButton.hidden = true;
       await waitForPlayPauseButtonToggle(visibleButton);
+      visibleButton.hidden = false;
       console.debug(\`Clicked Toggle Play Button\`);
     } finally {
       isTogglingPlay = false;
@@ -25,7 +27,7 @@ export const script = `"use strict";
     let retryCount = 1;
     while (retryCount <= maxRetryCount) {
       visibleButton.click();
-      await new Promise((resolve) => setTimeout(resolve, 1e3));
+      await new Promise((resolve) => setTimeout(resolve, 500));
       const currentState = visibleButton.getAttribute("aria-label");
       if (previousState !== currentState) {
         console.debug(
@@ -38,7 +40,7 @@ export const script = `"use strict";
       );
       retryCount++;
     }
-    if (retryCount === maxRetryCount) {
+    if (retryCount > maxRetryCount) {
       console.warn(
         \`Play state did not change from '\${previousState}' after '\${maxRetryCount}' retries\`
       );
