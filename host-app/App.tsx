@@ -6,11 +6,11 @@ import { startHttpServer, stopHttpServer } from "./server";
 
 export default function App() {
 	useEffect(() => {
-		startHttpServer().then(); // Dont wait for it
+		startHttpServer().then().catch(console.error); // Dont wait for it
 
 		// Cleanup
 		return () => {
-			stopHttpServer().then(); // Dont wait for it
+			stopHttpServer().then().catch(console.error); // Dont wait for it
 		};
 	}, []);
 
