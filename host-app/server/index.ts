@@ -4,7 +4,7 @@ const server = new HttpServer();
 
 export async function startHttpServer(): Promise<void> {
 	const actualPort = await server.start(
-		666,
+		8080,
 		async (request) => {
 			console.log(`Received request [${request.method}]: '${request.path}'`);
 
