@@ -1,3 +1,4 @@
+import * as Network from "expo-network";
 import { HttpServer } from "react-native-nitro-http-server";
 
 const server = new HttpServer();
@@ -24,7 +25,9 @@ export async function startHttpServer(): Promise<void> {
 		},
 	);
 
-	console.log(`Server running at http://localhost:${actualPort}`);
+	console.log(
+		`Server running at http://${await Network.getIpAddressAsync()}:${actualPort}`,
+	);
 }
 
 export async function stopHttpServer(): Promise<void> {
