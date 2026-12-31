@@ -9,6 +9,8 @@
 		"npm-run-all2": "^9.1.0",
 		"react": "19.3.0",
 		"react-native": "0.88.2",
+		"react-native-nitro-http-server": "^1.12.0",
+		"react-native-nitro-modules": "^0.37.2",
 		"react-native-webview": "14.0.1"
 	},
 	"devDependencies": {
