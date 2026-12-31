@@ -17,6 +17,13 @@
 - Uses WebView for embedding YouTube Music in the app
   - [react-native-webview](https://docs.expo.dev/versions/latest/sdk/webview/)
 
+## Dependencies
+
+- For Expo development (ie to work in the mobile view)
+  - `npx expo install [PACKAGE_NAME]`
+- Just for the project (ie linting, etc)
+  - `npm install [PACKAGE_NAME]`
+
 ## Native code vs App code
 
 - Native code
@@ -50,9 +57,8 @@
     - `receivers` - receives messages from App
     - `senders` - sends messages to App
 
-## Dependencies
+## Server
 
-- For Expo development (ie to work in the mobile view)
-  - `npx expo install [PACKAGE_NAME]`
-- Just for the project (ie linting, etc)
-  - `npm install [PACKAGE_NAME]`
+- Uses [React Native HTTP Server](https://github.com/iwater/react-native-nitro-http-server) to expose endpoints
+  - To control the app
+  - To get the client app (TBD)
