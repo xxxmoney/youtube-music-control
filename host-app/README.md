@@ -22,7 +22,9 @@
 - Native code
   - Needed on top of App code - like having an http server, etc
   - Requires building with [EAS Build](https://docs.expo.dev/build/introduction/)
+    - `npx eas-cli@latest init --id [PROJECT-GUID]`
   - Along with [Expo Dev Client](https://docs.expo.dev/versions/latest/sdk/dev-client/)
+    - `npx eas-cli build:configure`
 - App code
   - The app itself written in React Native
   - Can be run in Expo Go - but with the app built using EAS Build
