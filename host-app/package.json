@@ -1,32 +1,33 @@
 {
-	"name": "host-app",
-	"version": "1.0.1",
-	"main": "index.ts",
-	"dependencies": {
-		"expo": "~58.1.4",
-		"expo-dev-client": "~58.0.23",
-		"expo-status-bar": "~58.0.6",
-		"npm-run-all2": "^9.1.0",
-		"react": "19.3.0",
-		"react-native": "0.88.2",
-		"react-native-nitro-http-server": "^1.12.0",
-		"react-native-nitro-modules": "^0.37.2",
-		"react-native-webview": "14.0.1"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
-		"@types/react": "~19.3.0",
-		"esbuild": "^0.28.2",
-		"typescript": "~6.0.3"
-	},
-	"scripts": {
-		"start": "npm-run-all --race --parallel watch-web-view-scripts start-no-watch",
-		"start-no-watch": "expo start",
-		"web": "npm-run-all --race --parallel watch-web-view-scripts web-no-watch",
-		"web-no-watch": "expo start --web",
-		"lint": "biome check --write",
-		"watch-web-view-scripts": "node --watch-path=web-view/scripts/src web-view/scripts/generate.mjs",
-		"build": "npx eas-cli build --profile development --platform android"
-	},
-	"private": true
+  "name": "host-app",
+  "version": "1.0.1",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~58.1.4",
+    "expo-dev-client": "~58.0.23",
+    "expo-network": "~58.0.6",
+    "expo-status-bar": "~58.0.6",
+    "npm-run-all2": "^9.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-nitro-http-server": "^1.12.0",
+    "react-native-nitro-modules": "^0.37.2",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/react": "~19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "npm-run-all --race --parallel watch-web-view-scripts start-no-watch",
+    "start-no-watch": "expo start",
+    "web": "npm-run-all --race --parallel watch-web-view-scripts web-no-watch",
+    "web-no-watch": "expo start --web",
+    "lint": "biome check --write",
+    "watch-web-view-scripts": "node --watch-path=web-view/scripts/src web-view/scripts/generate.mjs",
+    "build": "npx eas-cli build --profile development --platform android"
+  },
+  "private": true
 }
