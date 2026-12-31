@@ -10,6 +10,7 @@
 
 - Uses [Expo Go](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=physical&mode=expo-go) for development
   - With [EAS Build](https://docs.expo.dev/build/introduction/) for building native part for the app [onboarding](https://expo.dev/onboarding)
+  - Through [Expo Dev Client](https://docs.expo.dev/versions/latest/sdk/dev-client/)
 - Uses React Native for UI [components](https://reactnative.dev/docs/intro-react-native-components)
   - More [components](https://reactnative.dev/docs/components-and-apis)
 - Uses [Biome](https://biomejs.dev/) fot linting
@@ -21,6 +22,7 @@
 - Native code
   - Needed on top of App code - like having an http server, etc
   - Requires building with [EAS Build](https://docs.expo.dev/build/introduction/)
+  - Along with [Expo Dev Client](https://docs.expo.dev/versions/latest/sdk/dev-client/)
 - App code
   - The app itself written in React Native
   - Can be run in Expo Go - but with the app built using EAS Build
