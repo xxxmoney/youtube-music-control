@@ -6,7 +6,7 @@ export function setupLoggingSender(): void {
 		sendMessage({
 			type: WebViewToAppType.Console,
 			data: { level, message },
-		});
+		}); // Goes to /web-view/messaging/receivers/console.receiver.ts
 	}
 
 	// biome-ignore lint/suspicious/noGlobalAssign: Redirect logging
