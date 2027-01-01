@@ -1,8 +1,19 @@
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import YouTubeMusic from "./components/YouTubeMusic";
+import { startHttpServer, stopHttpServer } from "./server";
 
 export default function App() {
+	useEffect(() => {
+		startHttpServer().then().catch(console.error); // Dont wait for it
+
+		// Cleanup
+		return () => {
+			stopHttpServer().then().catch(console.error); // Dont wait for it
+		};
+	}, []);
+
 	return (
 		<View style={styles.container}>
 			<Text style={styles.title}>YouTube Music Control</Text>

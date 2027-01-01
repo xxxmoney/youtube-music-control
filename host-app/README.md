@@ -9,11 +9,32 @@
 ## Project
 
 - Uses [Expo Go](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=physical&mode=expo-go) for development
+  - With [EAS Build](https://docs.expo.dev/build/introduction/) for building native part for the app [onboarding](https://expo.dev/onboarding)
+  - Through [Expo Dev Client](https://docs.expo.dev/versions/latest/sdk/dev-client/)
 - Uses React Native for UI [components](https://reactnative.dev/docs/intro-react-native-components)
   - More [components](https://reactnative.dev/docs/components-and-apis)
 - Uses [Biome](https://biomejs.dev/) fot linting
 - Uses WebView for embedding YouTube Music in the app
   - [react-native-webview](https://docs.expo.dev/versions/latest/sdk/webview/)
+
+## Dependencies
+
+- For Expo development (ie to work in the mobile view)
+  - `npx expo install [PACKAGE_NAME]`
+- Just for the project (ie linting, etc)
+  - `npm install [PACKAGE_NAME]`
+
+## Native code vs App code
+
+- Native code
+  - Needed on top of App code - like having an http server, etc
+  - Requires building with [EAS Build](https://docs.expo.dev/build/introduction/)
+    - Was configured with `npx eas-cli@latest init --id [PROJECT-GUID]`
+  - Along with [Expo Dev Client](https://docs.expo.dev/versions/latest/sdk/dev-client/)
+    - Was configured with `npx eas-cli build:configure`
+- App code
+  - The app itself written in React Native
+  - Can be run in Expo Dev - with the app built using EAS Build
 
 ## App <-> WebView
 
@@ -36,9 +57,8 @@
     - `receivers` - receives messages from App
     - `senders` - sends messages to App
 
-## Dependencies
+## Server
 
-- For Expo development (ie to work in the mobile view)
-  - `npx expo install [PACKAGE_NAME]`
-- Just for the project (ie linting, etc)
-  - `npm install [PACKAGE_NAME]`
+- Uses [React Native HTTP Server](https://github.com/iwater/react-native-nitro-http-server) to expose [endpoints](./server/handlers.ts)
+  - To control the app
+  - To get the client app (TBD)
