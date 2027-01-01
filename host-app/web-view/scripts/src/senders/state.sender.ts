@@ -9,14 +9,14 @@ export function setupStateSender(): void {
 			try {
 				const video = event.target as HTMLVideoElement;
 
-				if (navigator.mediaSession) {
+				if (navigator.mediaSession?.metadata) {
 					sendUpdateState({
-						artist: navigator.mediaSession?.metadata?.artist,
-						title: navigator.mediaSession?.metadata?.title,
-						isPlaying: navigator.mediaSession?.playbackState === "playing",
+						artist: navigator.mediaSession.metadata.artist,
+						title: navigator.mediaSession.metadata.title,
+						isPlaying: navigator.mediaSession.playbackState === "playing",
 						time: video.currentTime,
-						coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
-						album: navigator.mediaSession?.metadata?.album,
+						coverUrl: navigator.mediaSession.metadata.artwork?.[0]?.src,
+						album: navigator.mediaSession.metadata.album,
 					});
 
 					return;
@@ -55,7 +55,7 @@ export function setupStateSender(): void {
 				sendUpdateState({
 					artist: subtitle,
 					title: title,
-					isPlaying: undefined,
+					isPlaying: !video.paused,
 					time: video.currentTime,
 					coverUrl: thumbnail,
 					album: undefined,

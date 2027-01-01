@@ -134,14 +134,14 @@ export const script = `"use strict";
       async (event) => {
         try {
           const video = event.target;
-          if (navigator.mediaSession) {
+          if (navigator.mediaSession?.metadata) {
             sendUpdateState({
-              artist: navigator.mediaSession?.metadata?.artist,
-              title: navigator.mediaSession?.metadata?.title,
-              isPlaying: navigator.mediaSession?.playbackState === "playing",
+              artist: navigator.mediaSession.metadata.artist,
+              title: navigator.mediaSession.metadata.title,
+              isPlaying: navigator.mediaSession.playbackState === "playing",
               time: video.currentTime,
-              coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
-              album: navigator.mediaSession?.metadata?.album
+              coverUrl: navigator.mediaSession.metadata.artwork?.[0]?.src,
+              album: navigator.mediaSession.metadata.album
             });
             return;
           }
@@ -168,7 +168,7 @@ export const script = `"use strict";
           sendUpdateState({
             artist: subtitle,
             title,
-            isPlaying: void 0,
+            isPlaying: !video.paused,
             time: video.currentTime,
             coverUrl: thumbnail,
             album: void 0
