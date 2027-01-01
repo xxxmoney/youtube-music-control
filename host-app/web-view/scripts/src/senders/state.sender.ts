@@ -2,8 +2,9 @@ import { type PlaybackState, WebViewToAppType } from "../../../messaging/types";
 import { sendMessage } from "./sender";
 
 export function setupStateSender(): void {
+	// On song load (includes next song starting)
 	document.addEventListener(
-		"loadedmetadata", // On song load (includes next song starting)
+		"loadedmetadata",
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -23,8 +24,9 @@ export function setupStateSender(): void {
 		true,
 	);
 
+	// On song playing
 	document.addEventListener(
-		"timeupdate", // On song playing
+		"timeupdate",
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -39,8 +41,9 @@ export function setupStateSender(): void {
 		true,
 	);
 
+	// On changing time position
 	document.addEventListener(
-		"seeked", // On changing time position
+		"seeked",
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -55,8 +58,9 @@ export function setupStateSender(): void {
 		true,
 	);
 
+	// On song start to play (includes next song starting)
 	document.addEventListener(
-		"play", // On song start to play (includes next song starting)
+		"play",
 		() => {
 			try {
 				sendUpdateState({
@@ -68,8 +72,9 @@ export function setupStateSender(): void {
 		},
 		true,
 	);
+	// On song pause
 	document.addEventListener(
-		"pause", // On song pause
+		"pause",
 		() => {
 			try {
 				sendUpdateState({
