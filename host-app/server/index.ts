@@ -16,7 +16,7 @@ export async function startHttpServer(): Promise<void> {
 
 			if (!handler) {
 				const message = `No handler found for path: [${request.method}] '${request.path}'`;
-				console.error(message);
+				console.warn(message);
 
 				return {
 					statusCode: 404,
