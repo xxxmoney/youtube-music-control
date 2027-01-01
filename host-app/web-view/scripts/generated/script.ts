@@ -151,30 +151,26 @@ export const script = `"use strict";
           if (!middleControls) {
             throw new Error("Middle controls not found");
           }
-          const thumbnail = middleControls.querySelector(
-            ".thumbnail-image-wrapper img"
-          );
+          const thumbnail = middleControls.querySelector(".thumbnail-image-wrapper img")?.getAttribute("src");
           if (!thumbnail) {
             throw new Error("Thumbnail not found");
           }
           const title = middleControls?.querySelector(
             ".content-info-wrapper yt-formatted-string[role='heading']"
-          );
+          )?.getAttribute("title");
           if (!title) {
             throw new Error("Title not found");
           }
-          const subtitle = middleControls?.querySelector(
-            ".content-info-wrapper .subtitle yt-formatted-string"
-          );
+          const subtitle = middleControls?.querySelector(".content-info-wrapper .subtitle yt-formatted-string")?.getAttribute("title");
           if (!subtitle) {
             throw new Error("Subtitle not found");
           }
           sendUpdateState({
-            artist: subtitle.getAttribute("title") || void 0,
-            title: title?.getAttribute("title") || void 0,
+            artist: subtitle,
+            title,
             isPlaying: void 0,
             time: video.currentTime,
-            coverUrl: thumbnail.getAttribute("src") || void 0,
+            coverUrl: thumbnail,
             album: void 0
           });
         } catch (error) {

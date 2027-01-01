@@ -29,33 +29,35 @@ export function setupStateSender(): void {
 					throw new Error("Middle controls not found");
 				}
 
-				const thumbnail = middleControls.querySelector(
-					".thumbnail-image-wrapper img",
-				);
+				const thumbnail = middleControls
+					.querySelector(".thumbnail-image-wrapper img")
+					?.getAttribute("src");
 				if (!thumbnail) {
 					throw new Error("Thumbnail not found");
 				}
 
-				const title = middleControls?.querySelector(
-					".content-info-wrapper yt-formatted-string[role='heading']",
-				);
+				const title = middleControls
+					?.querySelector(
+						".content-info-wrapper yt-formatted-string[role='heading']",
+					)
+					?.getAttribute("title");
 				if (!title) {
 					throw new Error("Title not found");
 				}
 
-				const subtitle = middleControls?.querySelector(
-					".content-info-wrapper .subtitle yt-formatted-string",
-				);
+				const subtitle = middleControls
+					?.querySelector(".content-info-wrapper .subtitle yt-formatted-string")
+					?.getAttribute("title");
 				if (!subtitle) {
 					throw new Error("Subtitle not found");
 				}
 
 				sendUpdateState({
-					artist: subtitle.getAttribute("title") || undefined,
-					title: title?.getAttribute("title") || undefined,
+					artist: subtitle,
+					title: title,
 					isPlaying: undefined,
 					time: video.currentTime,
-					coverUrl: thumbnail.getAttribute("src") || undefined,
+					coverUrl: thumbnail,
 					album: undefined,
 				});
 			} catch (error) {
