@@ -131,19 +131,36 @@ export const script = `"use strict";
   function setupStateSender() {
     document.addEventListener(
       "loadedmetadata",
-      (event) => {
+      async (event) => {
         try {
+          const maxRetryCount = 10;
           const video = event.currentTarget;
+          let retryCount = 1;
+          while (retryCount <= maxRetryCount && !navigator.mediaSession) {
+            console.debug(
+              \`Media session is not set - waiting to be set, retry '\${retryCount}/\${maxRetryCount}'\`
+            );
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            retryCount++;
+          }
+          if (retryCount > maxRetryCount) {
+            console.warn(
+              \`Media session was not set after '\${maxRetryCount}' retries\`
+            );
+          }
           sendUpdateState({
-            artist: navigator.mediaSession.metadata?.artist,
-            title: navigator.mediaSession.metadata?.title,
-            isPlaying: navigator.mediaSession.playbackState === "playing",
+            artist: navigator.mediaSession?.metadata?.artist,
+            title: navigator.mediaSession?.metadata?.title,
+            isPlaying: navigator.mediaSession?.playbackState === "playing",
             time: video.currentTime,
-            coverUrl: navigator.mediaSession.metadata?.artwork?.[0]?.src,
-            album: navigator.mediaSession.metadata?.album
+            coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
+            album: navigator.mediaSession?.metadata?.album
           });
         } catch (error) {
-          console.error("Error sending state update 'loadedmetadata':", error);
+          console.error(
+            "Error sending state update 'loadedmetadata':",
+            error instanceof Error ? error.message : error
+          );
         }
       },
       true
@@ -157,7 +174,10 @@ export const script = `"use strict";
             time: video.currentTime
           });
         } catch (error) {
-          console.error("Error sending state update 'timeupdate':", error);
+          console.error(
+            "Error sending state update 'timeupdate':",
+            error instanceof Error ? error.message : error
+          );
         }
       },
       true
@@ -171,7 +191,10 @@ export const script = `"use strict";
             time: video.currentTime
           });
         } catch (error) {
-          console.error("Error sending state update 'seeked':", error);
+          console.error(
+            "Error sending state update 'seeked':",
+            error instanceof Error ? error.message : error
+          );
         }
       },
       true
@@ -184,7 +207,10 @@ export const script = `"use strict";
             isPlaying: true
           });
         } catch (error) {
-          console.error("Error sending state update 'play':", error);
+          console.error(
+            "Error sending state update 'play':",
+            error instanceof Error ? error.message : error
+          );
         }
       },
       true
@@ -197,7 +223,10 @@ export const script = `"use strict";
             isPlaying: false
           });
         } catch (error) {
-          console.error("Error sending state update 'pause':", error);
+          console.error(
+            "Error sending state update 'pause':",
+            error instanceof Error ? error.message : error
+          );
         }
       },
       true
