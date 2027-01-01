@@ -27,6 +27,7 @@
 		"web-no-watch": "expo start --web",
 		"lint": "biome check --write",
 		"watch-web-view-scripts": "node --watch-path=web-view/scripts/src web-view/scripts/generate.mjs",
+		"build-web-view-scripts": "node web-view/scripts/generate.mjs",
 		"build": "npx eas-cli build --profile development --platform android"
 	},
 	"private": true

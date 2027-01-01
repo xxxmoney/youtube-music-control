@@ -127,63 +127,87 @@ export const script = `"use strict";
     });
   }
 
-  // state/playback.state.ts
-  var playbackState = {
-    artist: void 0,
-    title: void 0,
-    isPlaying: false,
-    time: 0,
-    coverUrl: void 0,
-    album: void 0
-  };
-
   // web-view/scripts/src/senders/state.sender.ts
   function setupStateSender() {
     document.addEventListener(
       "loadedmetadata",
-      () => {
-        Object.assign(playbackState, getPlaybackState());
+      (event) => {
+        try {
+          const video = event.currentTarget;
+          sendUpdateState({
+            artist: navigator.mediaSession.metadata?.artist,
+            title: navigator.mediaSession.metadata?.title,
+            isPlaying: navigator.mediaSession.playbackState === "playing",
+            time: video.currentTime,
+            coverUrl: navigator.mediaSession.metadata?.artwork?.[0]?.src,
+            album: navigator.mediaSession.metadata?.album
+          });
+        } catch (error) {
+          console.error("Error sending state update 'loadedmetadata':", error);
+        }
       },
       true
     );
     document.addEventListener(
       "timeupdate",
       (event) => {
-        playbackState.time = event.target.currentTime;
+        try {
+          const video = event.currentTarget;
+          sendUpdateState({
+            time: video.currentTime
+          });
+        } catch (error) {
+          console.error("Error sending state update 'timeupdate':", error);
+        }
       },
       true
     );
     document.addEventListener(
       "seeked",
       (event) => {
-        playbackState.time = event.target.currentTime;
+        try {
+          const video = event.currentTarget;
+          sendUpdateState({
+            time: video.currentTime
+          });
+        } catch (error) {
+          console.error("Error sending state update 'seeked':", error);
+        }
       },
       true
     );
     document.addEventListener(
       "play",
       () => {
-        playbackState.isPlaying = true;
+        try {
+          sendUpdateState({
+            isPlaying: true
+          });
+        } catch (error) {
+          console.error("Error sending state update 'play':", error);
+        }
       },
       true
     );
     document.addEventListener(
       "pause",
       () => {
-        playbackState.isPlaying = false;
+        try {
+          sendUpdateState({
+            isPlaying: false
+          });
+        } catch (error) {
+          console.error("Error sending state update 'pause':", error);
+        }
       },
       true
     );
   }
-  function getPlaybackState() {
-    return {
-      artist: navigator.mediaSession.metadata?.artist,
-      title: navigator.mediaSession.metadata?.title,
-      isPlaying: navigator.mediaSession.playbackState === "playing",
-      time: document.querySelector("video")?.currentTime ?? 0,
-      coverUrl: navigator.mediaSession.metadata?.artwork?.[0]?.src,
-      album: navigator.mediaSession.metadata?.album
-    };
+  function sendUpdateState(stateUpdate) {
+    sendMessage({
+      type: "state-update" /* StateUpdate */,
+      data: stateUpdate
+    });
   }
 
   // web-view/scripts/src/index.ts
