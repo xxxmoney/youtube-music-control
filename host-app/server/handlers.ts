@@ -1,7 +1,9 @@
 import type { RequestHandler } from "react-native-nitro-http-server";
+import { playbackState } from "../state/playback.state";
 import { togglePlay } from "../web-view/messaging/senders/playback.sender";
 
 export const requestHandlers = new Map<string, RequestHandler>([
+	// STATIC
 	[
 		formatPath("/", "GET"),
 		() => {
@@ -43,8 +45,10 @@ export const requestHandlers = new Map<string, RequestHandler>([
 			};
 		},
 	],
+
+	// ACTIONS
 	[
-		formatPath("/toggle-play", "POST"),
+		formatPath("/action/toggle-play", "POST"),
 		() => {
 			togglePlay();
 
@@ -56,6 +60,20 @@ export const requestHandlers = new Map<string, RequestHandler>([
 				body: JSON.stringify({
 					message: "Toggled playback",
 				}),
+			};
+		},
+	],
+
+	// STATE
+	[
+		formatPath("/state", "GET"),
+		() => {
+			return {
+				statusCode: 200,
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(playbackState),
 			};
 		},
 	],
