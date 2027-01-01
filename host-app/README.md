@@ -59,6 +59,6 @@
 
 ## Server
 
-- Uses [React Native HTTP Server](https://github.com/iwater/react-native-nitro-http-server) to expose endpoints
+- Uses [React Native HTTP Server](https://github.com/iwater/react-native-nitro-http-server) to expose [endpoints](./server/handlers.ts)
   - To control the app
   - To get the client app (TBD)
