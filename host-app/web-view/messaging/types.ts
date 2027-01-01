@@ -1,9 +1,11 @@
+// TODO: maybe move up level to /web-view ?
+
 /**
  * Message that web view sends to the app
  */
 export enum WebViewToAppType {
 	Console = "console",
-	// TODO
+	StateUpdate = "state-update",
 }
 /**
  * Message that web view receives from the app
@@ -25,4 +27,13 @@ export type AppToWebView = {
 export interface LogData {
 	level: string;
 	message?: string | object;
+}
+
+export interface PlaybackState {
+	artist?: string;
+	title?: string;
+	isPlaying?: boolean;
+	time?: number;
+	coverUrl?: string;
+	album?: string;
 }

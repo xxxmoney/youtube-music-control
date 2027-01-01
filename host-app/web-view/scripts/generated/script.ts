@@ -111,12 +111,6 @@ export const script = `"use strict";
 
   // web-view/scripts/src/senders/logging.sender.ts
   function setupLoggingSender() {
-    function consoleLog(level, message) {
-      sendMessage({
-        type: "console" /* Console */,
-        data: { level, message }
-      });
-    }
     console = {
       ...console,
       log: (log) => consoleLog("log", log),
@@ -126,10 +120,76 @@ export const script = `"use strict";
       error: (log, error) => consoleLog("error", { log, error })
     };
   }
+  function consoleLog(level, message) {
+    sendMessage({
+      type: "console" /* Console */,
+      data: { level, message }
+    });
+  }
+
+  // state/playback.state.ts
+  var playbackState = {
+    artist: void 0,
+    title: void 0,
+    isPlaying: false,
+    time: 0,
+    coverUrl: void 0,
+    album: void 0
+  };
+
+  // web-view/scripts/src/senders/state.sender.ts
+  function setupStateSender() {
+    document.addEventListener(
+      "loadedmetadata",
+      () => {
+        Object.assign(playbackState, getPlaybackState());
+      },
+      true
+    );
+    document.addEventListener(
+      "timeupdate",
+      (event) => {
+        playbackState.time = event.target.currentTime;
+      },
+      true
+    );
+    document.addEventListener(
+      "seeked",
+      (event) => {
+        playbackState.time = event.target.currentTime;
+      },
+      true
+    );
+    document.addEventListener(
+      "play",
+      () => {
+        playbackState.isPlaying = true;
+      },
+      true
+    );
+    document.addEventListener(
+      "pause",
+      () => {
+        playbackState.isPlaying = false;
+      },
+      true
+    );
+  }
+  function getPlaybackState() {
+    return {
+      artist: navigator.mediaSession.metadata?.artist,
+      title: navigator.mediaSession.metadata?.title,
+      isPlaying: navigator.mediaSession.playbackState === "playing",
+      time: document.querySelector("video")?.currentTime ?? 0,
+      coverUrl: navigator.mediaSession.metadata?.artwork?.[0]?.src,
+      album: navigator.mediaSession.metadata?.album
+    };
+  }
 
   // web-view/scripts/src/index.ts
   if (!window.webViewScriptInitialized) {
     setupLoggingSender();
+    setupStateSender();
     setupReceivers();
   }
   window.webViewScriptInitialized = true;
