@@ -25,7 +25,7 @@ export const requestHandlers = new Map<string, RequestHandler>([
 				headers: {
 					"Content-Type": "image/svg+xml",
 				},
-				body: '<svg xmlns="http://www.w3.org/2000/svg"><text y="16" font-size="16">🎵</text></svg>',
+				body: '<svg xmlns="http://www.w3.org/2000/svg"><text y="32" font-size="32">🎵</text></svg>',
 			};
 		},
 	],
