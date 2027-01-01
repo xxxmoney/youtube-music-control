@@ -5,6 +5,21 @@ export const requestHandlers = new Map<string, RequestHandler>([
 	[
 		formatPath("/", "GET"),
 		() => {
+			// TODO: Serve client app
+			return {
+				statusCode: 200,
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					message: "TODO: Serve client app",
+				}),
+			};
+		},
+	],
+	[
+		formatPath("/status", "GET"),
+		() => {
 			return {
 				statusCode: 200,
 				headers: {
