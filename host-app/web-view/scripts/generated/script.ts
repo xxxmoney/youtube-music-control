@@ -133,28 +133,49 @@ export const script = `"use strict";
       "loadedmetadata",
       async (event) => {
         try {
-          const maxRetryCount = 10;
-          const video = event.currentTarget;
-          let retryCount = 1;
-          while (retryCount <= maxRetryCount && !navigator.mediaSession) {
-            console.debug(
-              \`Media session is not set - waiting to be set, retry '\${retryCount}/\${maxRetryCount}'\`
-            );
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            retryCount++;
+          const video = event.target;
+          if (navigator.mediaSession) {
+            sendUpdateState({
+              artist: navigator.mediaSession?.metadata?.artist,
+              title: navigator.mediaSession?.metadata?.title,
+              isPlaying: navigator.mediaSession?.playbackState === "playing",
+              time: video.currentTime,
+              coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
+              album: navigator.mediaSession?.metadata?.album
+            });
+            return;
           }
-          if (retryCount > maxRetryCount) {
-            console.warn(
-              \`Media session was not set after '\${maxRetryCount}' retries\`
-            );
+          const middleControls = document.querySelector(
+            'ytmusic-player-bar[slot="player-bar"] .middle-controls'
+          );
+          if (!middleControls) {
+            throw new Error("Middle controls not found");
+          }
+          const thumbnail = middleControls.querySelector(
+            ".thumbnail-image-wrapper img"
+          );
+          if (!thumbnail) {
+            throw new Error("Thumbnail not found");
+          }
+          const title = middleControls?.querySelector(
+            ".content-info-wrapper yt-formatted-string[role='heading']"
+          );
+          if (!title) {
+            throw new Error("Title not found");
+          }
+          const subtitle = middleControls?.querySelector(
+            ".content-info-wrapper .subtitle yt-formatted-string"
+          );
+          if (!subtitle) {
+            throw new Error("Subtitle not found");
           }
           sendUpdateState({
-            artist: navigator.mediaSession?.metadata?.artist,
-            title: navigator.mediaSession?.metadata?.title,
-            isPlaying: navigator.mediaSession?.playbackState === "playing",
+            artist: subtitle.getAttribute("title") || void 0,
+            title: title?.getAttribute("title") || void 0,
+            isPlaying: void 0,
             time: video.currentTime,
-            coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
-            album: navigator.mediaSession?.metadata?.album
+            coverUrl: thumbnail.getAttribute("src") || void 0,
+            album: void 0
           });
         } catch (error) {
           console.error(
@@ -169,7 +190,7 @@ export const script = `"use strict";
       "timeupdate",
       (event) => {
         try {
-          const video = event.currentTarget;
+          const video = event.target;
           sendUpdateState({
             time: video.currentTime
           });
@@ -186,7 +207,7 @@ export const script = `"use strict";
       "seeked",
       (event) => {
         try {
-          const video = event.currentTarget;
+          const video = event.target;
           sendUpdateState({
             time: video.currentTime
           });

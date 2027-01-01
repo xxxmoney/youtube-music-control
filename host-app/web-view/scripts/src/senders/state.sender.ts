@@ -7,34 +7,56 @@ export function setupStateSender(): void {
 		"loadedmetadata",
 		async (event) => {
 			try {
-				const maxRetryCount = 10;
+				const video = event.target as HTMLVideoElement;
 
-				const video = event.currentTarget as HTMLVideoElement;
+				if (navigator.mediaSession) {
+					sendUpdateState({
+						artist: navigator.mediaSession?.metadata?.artist,
+						title: navigator.mediaSession?.metadata?.title,
+						isPlaying: navigator.mediaSession?.playbackState === "playing",
+						time: video.currentTime,
+						coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
+						album: navigator.mediaSession?.metadata?.album,
+					});
 
-				// Wait until mediaSession is set
-				let retryCount = 1;
-				while (retryCount <= maxRetryCount && !navigator.mediaSession) {
-					console.debug(
-						`Media session is not set - waiting to be set, retry '${retryCount}/${maxRetryCount}'`,
-					);
-
-					await new Promise((resolve) => setTimeout(resolve, 500));
-					retryCount++;
+					return;
 				}
 
-				if (retryCount > maxRetryCount) {
-					console.warn(
-						`Media session was not set after '${maxRetryCount}' retries`,
-					);
+				const middleControls = document.querySelector(
+					'ytmusic-player-bar[slot="player-bar"] .middle-controls',
+				);
+				if (!middleControls) {
+					throw new Error("Middle controls not found");
+				}
+
+				const thumbnail = middleControls.querySelector(
+					".thumbnail-image-wrapper img",
+				);
+				if (!thumbnail) {
+					throw new Error("Thumbnail not found");
+				}
+
+				const title = middleControls?.querySelector(
+					".content-info-wrapper yt-formatted-string[role='heading']",
+				);
+				if (!title) {
+					throw new Error("Title not found");
+				}
+
+				const subtitle = middleControls?.querySelector(
+					".content-info-wrapper .subtitle yt-formatted-string",
+				);
+				if (!subtitle) {
+					throw new Error("Subtitle not found");
 				}
 
 				sendUpdateState({
-					artist: navigator.mediaSession?.metadata?.artist,
-					title: navigator.mediaSession?.metadata?.title,
-					isPlaying: navigator.mediaSession?.playbackState === "playing",
+					artist: subtitle.getAttribute("title") || undefined,
+					title: title?.getAttribute("title") || undefined,
+					isPlaying: undefined,
 					time: video.currentTime,
-					coverUrl: navigator.mediaSession?.metadata?.artwork?.[0]?.src,
-					album: navigator.mediaSession?.metadata?.album,
+					coverUrl: thumbnail.getAttribute("src") || undefined,
+					album: undefined,
 				});
 			} catch (error) {
 				console.error(
@@ -51,7 +73,7 @@ export function setupStateSender(): void {
 		"timeupdate",
 		(event) => {
 			try {
-				const video = event.currentTarget as HTMLVideoElement;
+				const video = event.target as HTMLVideoElement;
 
 				sendUpdateState({
 					time: video.currentTime,
@@ -71,7 +93,7 @@ export function setupStateSender(): void {
 		"seeked",
 		(event) => {
 			try {
-				const video = event.currentTarget as HTMLVideoElement;
+				const video = event.target as HTMLVideoElement;
 
 				sendUpdateState({
 					time: video.currentTime,
