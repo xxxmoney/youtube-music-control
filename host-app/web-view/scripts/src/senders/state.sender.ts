@@ -3,7 +3,7 @@ import { sendMessage } from "./sender";
 
 export function setupStateSender(): void {
 	document.addEventListener(
-		"loadedmetadata",
+		"loadedmetadata", // On song load (includes next song starting)
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -24,7 +24,7 @@ export function setupStateSender(): void {
 	);
 
 	document.addEventListener(
-		"timeupdate",
+		"timeupdate", // On song playing
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -40,7 +40,7 @@ export function setupStateSender(): void {
 	);
 
 	document.addEventListener(
-		"seeked",
+		"seeked", // On changing time position
 		(event) => {
 			try {
 				const video = event.currentTarget as HTMLVideoElement;
@@ -56,7 +56,7 @@ export function setupStateSender(): void {
 	);
 
 	document.addEventListener(
-		"play",
+		"play", // On song start to play (includes next song starting)
 		() => {
 			try {
 				sendUpdateState({
@@ -69,7 +69,7 @@ export function setupStateSender(): void {
 		true,
 	);
 	document.addEventListener(
-		"pause",
+		"pause", // On song pause
 		() => {
 			try {
 				sendUpdateState({
