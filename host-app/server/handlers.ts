@@ -50,6 +50,7 @@ export const requestHandlers = new Map<string, RequestHandler>([
 	[
 		formatPath("/action/toggle-play", "POST"),
 		() => {
+			const isPlaying = !playbackState.isPlaying; // TODO: for now optimistic, maybe later should wait to toggle play
 			togglePlay();
 
 			return {
@@ -58,7 +59,7 @@ export const requestHandlers = new Map<string, RequestHandler>([
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify({
-					message: "Toggled playback",
+					isPlaying: isPlaying,
 				}),
 			};
 		},
