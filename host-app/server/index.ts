@@ -8,7 +8,7 @@ export async function startHttpServer(): Promise<void> {
 	const actualPort = await server.start(
 		8080,
 		(request) => {
-			console.log(`Received request [${request.method}]: '${request.path}'`);
+			console.log(`Request [${request.method}]: '${request.path}'`);
 
 			const handler = requestHandlers.get(
 				formatPath(request.path, request.method),
