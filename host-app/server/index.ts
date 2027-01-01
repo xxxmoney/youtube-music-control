@@ -1,44 +1,24 @@
 import * as Network from "expo-network";
 import { HttpServer } from "react-native-nitro-http-server";
-import { togglePlay } from "../web-view/messaging/senders/playback.sender";
+import { formatPath, requestHandlers } from "./handlers";
 
 const server = new HttpServer();
 
 export async function startHttpServer(): Promise<void> {
 	const actualPort = await server.start(
 		8080,
-		async (request) => {
+		(request) => {
 			console.log(`Received request [${request.method}]: '${request.path}'`);
 
-			if (
-				request.path === "/" ||
-				request.path === "/health" ||
-				request.path === "/status"
-			) {
-				return {
-					statusCode: 200,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify({
-						message: "Server is alive >]",
-					}),
-				};
-			} else if (request.path === "/toggle-play") {
-				togglePlay();
+			const handler = requestHandlers.get(
+				formatPath(request.path, request.method),
+			);
 
-				return {
-					statusCode: 200,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify({
-						message: "Toggled playback",
-					}),
-				};
-			} else {
-				throw new Error(`Unknown path: '${request.path}'`);
+			if (!handler) {
+				throw new Error(`No handler found for path: '${request.path}'`);
 			}
+
+			return handler(request);
 		},
 		{
 			host: "0.0.0.0", // Expose to LAN
