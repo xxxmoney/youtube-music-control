@@ -145,6 +145,7 @@ export const script = `"use strict";
               title: navigator.mediaSession.metadata.title,
               isPlaying: navigator.mediaSession.playbackState === "playing",
               time: video.currentTime,
+              duration: video.duration,
               coverUrl: navigator.mediaSession.metadata.artwork?.[0]?.src,
               album: navigator.mediaSession.metadata.album
             });
@@ -171,6 +172,7 @@ export const script = `"use strict";
             title,
             isPlaying: !video.paused,
             time: video.currentTime,
+            duration: video.duration,
             coverUrl: thumbnail,
             album: void 0
           });

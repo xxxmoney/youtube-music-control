@@ -34,6 +34,7 @@ export interface PlaybackState {
 	title?: string;
 	isPlaying?: boolean;
 	time?: number;
+	duration?: number;
 	coverUrl?: string;
 	album?: string;
 }
