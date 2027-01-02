@@ -1,21 +1,25 @@
+import { getFirstVisibleElement } from "../helpers";
+
 let isTogglingPlay = false;
 
-export async function togglePlay() {
+export async function togglePlay(): Promise<boolean> {
 	if (isTogglingPlay) {
 		console.warn("Already toggling play, ignoring request");
-		return;
+		return false;
 	}
 
 	isTogglingPlay = true;
 
 	let visibleButton: HTMLButtonElement | null = null;
 	try {
-		visibleButton = getVisiblePlayPauseButton();
+		visibleButton = getFirstVisibleElement<HTMLButtonElement>(
+			"#play-pause-button button, #play-pause-button-mweb button",
+		);
 		visibleButton.hidden = true;
 
 		await waitForPlayPauseButtonToggle(visibleButton);
 
-		console.debug(`Clicked Toggle Play/Pause Button`);
+		console.debug(`Clicked Play/Pause button`);
 	} finally {
 		if (visibleButton !== null) {
 			visibleButton.hidden = false;
@@ -23,6 +27,8 @@ export async function togglePlay() {
 
 		isTogglingPlay = false;
 	}
+
+	return true;
 }
 
 export function playNext() {
@@ -64,30 +70,4 @@ async function waitForPlayPauseButtonToggle(
 			`Play state did not change from '${previousState}' after '${maxRetryCount}' retries`,
 		);
 	}
-}
-
-export function getVisiblePlayPauseButton(): HTMLButtonElement {
-	const buttons: NodeListOf<HTMLElement> = document.querySelectorAll(
-		"#play-pause-button button, #play-pause-button-mweb button",
-	);
-
-	if (buttons.length === 0) {
-		throw new Error("Play/Pause button not found");
-	}
-
-	const visibleButtons = Array.from(buttons).filter((button) =>
-		button.checkVisibility({
-			opacityProperty: true,
-			visibilityProperty: true,
-		}),
-	);
-
-	if (visibleButtons.length === 0) {
-		throw new Error("Play/Pause is not visible");
-	}
-	if (visibleButtons.length > 1) {
-		console.warn("Too many visible Play/Pause buttons found, using first");
-	}
-
-	return visibleButtons[0] as HTMLButtonElement;
 }

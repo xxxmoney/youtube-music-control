@@ -1,4 +1,5 @@
 import { type PlaybackState, WebViewToAppType } from "../../../messaging/types";
+import { getFirstVisibleElement } from "../helpers";
 import { sendMessage } from "./sender";
 
 export function setupStateSender(): void {
@@ -22,32 +23,22 @@ export function setupStateSender(): void {
 					return;
 				}
 
-				const middleControls = document.querySelector(
-					'ytmusic-player-bar[slot="player-bar"] .middle-controls',
-				);
-				if (!middleControls) {
-					throw new Error("Middle controls not found");
-				}
-
-				const thumbnail = middleControls
-					.querySelector(".thumbnail-image-wrapper img")
-					?.getAttribute("src");
+				const thumbnail =
+					getFirstVisibleElement("#thumbnail img").getAttribute("src");
 				if (!thumbnail) {
 					throw new Error("Thumbnail not found");
 				}
 
-				const title = middleControls
-					?.querySelector(
-						".content-info-wrapper yt-formatted-string[role='heading']",
-					)
-					?.getAttribute("title");
+				const title = getFirstVisibleElement(
+					".content-info-wrapper yt-formatted-string[role='heading']",
+				).getAttribute("title");
 				if (!title) {
 					throw new Error("Title not found");
 				}
 
-				const subtitle = middleControls
-					?.querySelector(".content-info-wrapper .subtitle yt-formatted-string")
-					?.getAttribute("title");
+				const subtitle = getFirstVisibleElement(
+					".subtitle > yt-formatted-string",
+				).getAttribute("title");
 				if (!subtitle) {
 					throw new Error("Subtitle not found");
 				}

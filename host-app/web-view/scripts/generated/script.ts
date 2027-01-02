@@ -1,25 +1,51 @@
 export const script = `"use strict";
 (() => {
+  // web-view/scripts/src/helpers.ts
+  function getFirstVisibleElement(selector) {
+    const buttons = document.querySelectorAll(selector);
+    if (buttons.length === 0) {
+      throw new Error(\`Element with selector '\${selector}' not found\`);
+    }
+    const visibleButtons = Array.from(buttons).filter(
+      (button) => button.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true
+      })
+    );
+    if (visibleButtons.length === 0) {
+      throw new Error(\`Element with selector '\${selector}' is not visible\`);
+    }
+    if (visibleButtons.length > 1) {
+      console.warn(
+        \`Too many visible elements with selector '\${selector}' found, using first\`
+      );
+    }
+    return visibleButtons[0];
+  }
+
   // web-view/scripts/src/receivers/playback.receiver.ts
   var isTogglingPlay = false;
   async function togglePlay() {
     if (isTogglingPlay) {
       console.warn("Already toggling play, ignoring request");
-      return;
+      return false;
     }
     isTogglingPlay = true;
     let visibleButton = null;
     try {
-      visibleButton = getVisiblePlayPauseButton();
+      visibleButton = getFirstVisibleElement(
+        "#play-pause-button button, #play-pause-button-mweb button"
+      );
       visibleButton.hidden = true;
       await waitForPlayPauseButtonToggle(visibleButton);
-      console.debug(\`Clicked Toggle Play/Pause Button\`);
+      console.debug(\`Clicked Play/Pause button\`);
     } finally {
       if (visibleButton !== null) {
         visibleButton.hidden = false;
       }
       isTogglingPlay = false;
     }
+    return true;
   }
   function playNext() {
     throw new Error("Play Next functionality not implemented yet");
@@ -48,27 +74,6 @@ export const script = `"use strict";
         \`Play state did not change from '\${previousState}' after '\${maxRetryCount}' retries\`
       );
     }
-  }
-  function getVisiblePlayPauseButton() {
-    const buttons = document.querySelectorAll(
-      "#play-pause-button button, #play-pause-button-mweb button"
-    );
-    if (buttons.length === 0) {
-      throw new Error("Play/Pause button not found");
-    }
-    const visibleButtons = Array.from(buttons).filter(
-      (button) => button.checkVisibility({
-        opacityProperty: true,
-        visibilityProperty: true
-      })
-    );
-    if (visibleButtons.length === 0) {
-      throw new Error("Play/Pause is not visible");
-    }
-    if (visibleButtons.length > 1) {
-      console.warn("Too many visible Play/Pause buttons found, using first");
-    }
-    return visibleButtons[0];
   }
 
   // web-view/scripts/src/receivers/receiver.ts
@@ -145,23 +150,19 @@ export const script = `"use strict";
             });
             return;
           }
-          const middleControls = document.querySelector(
-            'ytmusic-player-bar[slot="player-bar"] .middle-controls'
-          );
-          if (!middleControls) {
-            throw new Error("Middle controls not found");
-          }
-          const thumbnail = middleControls.querySelector(".thumbnail-image-wrapper img")?.getAttribute("src");
+          const thumbnail = getFirstVisibleElement("#thumbnail img").getAttribute("src");
           if (!thumbnail) {
             throw new Error("Thumbnail not found");
           }
-          const title = middleControls?.querySelector(
+          const title = getFirstVisibleElement(
             ".content-info-wrapper yt-formatted-string[role='heading']"
-          )?.getAttribute("title");
+          ).getAttribute("title");
           if (!title) {
             throw new Error("Title not found");
           }
-          const subtitle = middleControls?.querySelector(".content-info-wrapper .subtitle yt-formatted-string")?.getAttribute("title");
+          const subtitle = getFirstVisibleElement(
+            ".subtitle > yt-formatted-string"
+          ).getAttribute("title");
           if (!subtitle) {
             throw new Error("Subtitle not found");
           }
