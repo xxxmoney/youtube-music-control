@@ -41,7 +41,7 @@ export function setupStateSender(): void {
 				}
 
 				const subtitle = getFirstVisibleElement(
-					".subtitle > yt-formatted-string",
+					".content-info-wrapper yt-formatted-string:not([role='heading']), .subtitle > yt-formatted-string:not([role='heading'])",
 				).getAttribute("title");
 				if (!subtitle) {
 					throw new Error("Subtitle not found");
