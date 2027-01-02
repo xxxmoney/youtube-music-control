@@ -8,6 +8,9 @@ export function setupStateSender(): void {
 		"loadedmetadata",
 		async (event) => {
 			try {
+				// Wait a bit to ensure elements are loaded
+				await new Promise((resolve) => setTimeout(resolve, 500));
+
 				const video = event.target as HTMLVideoElement;
 
 				if (navigator.mediaSession?.metadata) {
@@ -23,8 +26,9 @@ export function setupStateSender(): void {
 					return;
 				}
 
-				const thumbnail =
-					getFirstVisibleElement("#thumbnail img").getAttribute("src");
+				const thumbnail = document
+					.querySelector("img.thumbnail")
+					?.getAttribute("src"); // Thumbnail can be hidden
 				if (!thumbnail) {
 					throw new Error("Thumbnail not found");
 				}

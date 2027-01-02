@@ -138,6 +138,7 @@ export const script = `"use strict";
       "loadedmetadata",
       async (event) => {
         try {
+          await new Promise((resolve) => setTimeout(resolve, 500));
           const video = event.target;
           if (navigator.mediaSession?.metadata) {
             sendUpdateState({
@@ -150,7 +151,7 @@ export const script = `"use strict";
             });
             return;
           }
-          const thumbnail = getFirstVisibleElement("#thumbnail img").getAttribute("src");
+          const thumbnail = document.querySelector("img.thumbnail")?.getAttribute("src");
           if (!thumbnail) {
             throw new Error("Thumbnail not found");
           }
