@@ -138,7 +138,6 @@ export const script = `"use strict";
       "loadedmetadata",
       async (event) => {
         try {
-          await new Promise((resolve) => setTimeout(resolve, 500));
           const video = event.target;
           if (navigator.mediaSession?.metadata) {
             sendUpdateState({
